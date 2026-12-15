@@ -21,10 +21,16 @@ export default function App() {
   const [active, setActive] = useState("Overview");
   const [plannerId, setPlannerId] = useState("");
   const [missed, setMissed] = useState(1);
+  const [buddyHearts, setBuddyHearts] = useState(() => Number(localStorage.getItem("classberry-buddy-hearts") || 0));
+  const [buddyCheckin, setBuddyCheckin] = useState(() => localStorage.getItem("classberry-buddy-checkin") || "");
+  const [buddyMessage, setBuddyMessage] = useState("Hiii bestie! I'm Berry. Let's make this semester bloom together!");
+  const [buddyHugs, setBuddyHugs] = useState(0);
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(subjects));
   }, [subjects]);
+  useEffect(() => { localStorage.setItem("classberry-buddy-hearts", String(buddyHearts)); }, [buddyHearts]);
+  useEffect(() => { localStorage.setItem("classberry-buddy-checkin", buddyCheckin); }, [buddyCheckin]);
 
   const totals = useMemo(() => subjects.reduce((a, s) => ({
     present: a.present + s.present,
@@ -68,9 +74,9 @@ export default function App() {
       <aside className="sidebar">
         <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 11C11 11 7 17 9 25c2 8 8 12 11 12s9-4 11-12c2-8-2-14-11-14Z" fill="#f28eaa"/><path d="M20 12c-1-5-5-7-9-6 1 4 4 7 9 7 1-5 5-7 9-6-1 4-4 7-9 7Z" fill="#86b99a"/><g fill="#fff4c9"><ellipse cx="15" cy="20" rx="1.2" ry="2"/><ellipse cx="24" cy="19" rx="1.2" ry="2"/><ellipse cx="19" cy="27" rx="1.2" ry="2"/><ellipse cx="26" cy="27" rx="1.2" ry="2"/><ellipse cx="13" cy="27" rx="1.2" ry="2"/></g></svg></span> ClassBerry<span className="brand-dot">.</span></a>
         <p className="side-caption">YOUR WORKSPACE</p>
-        {["Overview", "Subjects", "Smart advisor", "Skip planner"].map((item, i) => (
+        {["Overview", "Subjects", "Smart advisor", "Berry Buddy", "Skip planner"].map((item, i) => (
           <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
-            <span>{["⌂", "▦", "✧", "◷"][i]}</span>{item}
+            <span>{["⌂", "▦", "✧", "🍓", "◷"][i]}</span>{item}
             {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
           </button>
         ))}
@@ -115,6 +121,8 @@ export default function App() {
               return <article className="subject-card" key={s.id}><div className="card-top"><span className="eyebrow">{s.target}% TARGET</span><span className={pct(s) < s.target ? "pill danger" : "pill good"}>{pct(s) < s.target ? "Needs attention" : "On track"}</span></div><h3>{s.name}</h3><div className="advisor-metrics"><div><small>Current</small><b>{pct(s)}%</b></div><div><small>Safe skips</small><b>{skips(s)}</b></div></div><p className="advisor-note">{s.total === 0 ? "Record your first class to start your attendance plan." : pct(s) < s.target ? (needed === null ? "At a 100% target, missed classes cannot be recovered." : "Attend the next " + needed + " consecutive classes to reach your target.") : "You can miss " + skips(s) + " more classes and stay at or above your target if you attend all other classes."}</p></article>;
             })}</div>}
           </>}
+
+          {active === "Berry Buddy" && <BerryBuddy riskCount={riskCount} totals={totals} hearts={buddyHearts} checkin={buddyCheckin} message={buddyMessage} onHug={() => { setBuddyHugs(n => n + 1); setBuddyMessage(["Eeee! That made my day! 💗","You're doing amazing, human bean!","One class at a time, we got this! 🍓","Sending you a strawberry-sized hug!"][buddyHugs % 4]); }} onCheckin={() => { const today = new Date().toLocaleDateString("en-CA"); if (buddyCheckin !== today) { setBuddyHearts(n => n + 1); setBuddyCheckin(today); setBuddyMessage("Daily check-in complete! You earned a heart. I'm so proud of you! ✨"); } }} />}
 
           {active === "Skip planner" && <>
             <section className="welcome"><div><span className="eyebrow">◷ THINK BEFORE YOU SKIP</span><h1>Can I miss <em>a class?</em></h1><p>Try a what-if scenario without changing your actual attendance.</p></div></section>
