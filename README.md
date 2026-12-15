@@ -1,4 +1,4 @@
-# Attendly
+# ClassBerry
 
 A clean, pastel attendance tracker for students.
 
