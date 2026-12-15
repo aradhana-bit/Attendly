@@ -36,3 +36,17 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 
 /* Floating hand-drawn accents for the dashboard welcome area */
 .welcome{position:relative;isolation:isolate}.welcome-doodles{position:absolute;z-index:-1;right:145px;top:-24px;width:250px;height:118px;color:#d7aec7;opacity:.72;pointer-events:none}.welcome-doodles svg{width:100%;height:100%;overflow:visible}.welcome-doodles g{vector-effect:non-scaling-stroke}.welcome-doodles g:first-child{stroke:#c9b5df}.welcome-doodles g:nth-child(2){fill:#e4bfd0}.welcome-doodles g:nth-child(3){stroke:#d9a9bd}.welcome-doodles g:nth-child(4){stroke:#d7b6cf}@media(max-width:1000px){.welcome-doodles{right:125px;opacity:.48}}@media(max-width:720px){.welcome-doodles{right:2px;top:-17px;width:145px;height:72px;opacity:.32}}
+
+
+/* Berry buddy encouragement note */
+.berry-note{position:relative;display:flex;align-items:center;gap:16px;overflow:hidden;margin:-8px 0 17px;padding:13px 19px;border:1px solid #f2e4ed;border-radius:17px;background:linear-gradient(105deg,#fff1f6,#f4efff 62%,#fff8e9);box-shadow:0 7px 22px #c9a8bd12}
+.berry-mascot{position:relative;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:16px;background:#ffffffb8;box-shadow:inset 0 0 0 1px #fff}
+.berry-mascot span{font-size:25px;filter:drop-shadow(0 3px 2px #d5a2b333);animation:berry-bob 3s ease-in-out infinite}
+.berry-mascot i{position:absolute;right:2px;top:1px;color:#c3a4d9;font-size:12px;font-style:normal}
+.berry-mascot b{position:absolute;left:3px;bottom:1px;color:#d99ab7;font-size:12px}
+.berry-note-copy{flex:1;min-width:0}.berry-note-copy .eyebrow{font-size:8px}.berry-note-copy p{margin:4px 0 0;color:#8e788d;font-size:10px;line-height:1.55}
+.berry-note-sparkle{font-size:25px;color:#d8a5bd;opacity:.8;margin-right:7px;animation:berry-turn 12s linear infinite}
+@keyframes berry-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+@keyframes berry-turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.berry-mascot span,.berry-note-sparkle{animation:none}}
+@media(max-width:720px){.berry-note{margin:-5px 0 14px;padding:11px 13px;gap:11px}.berry-mascot{width:41px;height:41px;flex-basis:41px;border-radius:13px}.berry-note-copy p{font-size:9px}.berry-note-sparkle{font-size:19px}}
