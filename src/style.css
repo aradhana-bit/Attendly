@@ -50,3 +50,9 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 @keyframes berry-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.berry-mascot span,.berry-note-sparkle{animation:none}}
 @media(max-width:720px){.berry-note{margin:-5px 0 14px;padding:11px 13px;gap:11px}.berry-mascot{width:41px;height:41px;flex-basis:41px;border-radius:13px}.berry-note-copy p{font-size:9px}.berry-note-sparkle{font-size:19px}}
+
+
+/* Tiny doodles in the top navigation strip */
+.topbar{position:sticky}.topbar-doodles{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:240px;height:54px;color:#d5b1c8;opacity:.78;pointer-events:none}.topbar-doodles svg{width:100%;height:100%;overflow:visible}.topbar-doodles g:first-child{stroke:#c9afd6}.topbar-doodles g:nth-child(2){fill:#e2b7cb}
+@media(max-width:900px){.topbar-doodles{width:180px;opacity:.48}}
+@media(max-width:620px){.topbar-doodles{display:none}}
