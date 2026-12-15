@@ -79,7 +79,7 @@ export default function App() {
       </aside>
 
       <main className="main-area">
-        <header className="topbar"><span>Workspace <i>/</i> {active}</span><span className="semester"><i /> SEMESTER TRACKER</span></header>
+        <header className="topbar"><span>Workspace <i>/</i> {active}</span><div className="topbar-doodles" aria-hidden="true"><svg viewBox="0 0 240 54"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M17 18c-7-9 5-16 11-7 6-9 18-2 11 7-4 5-11 11-11 11S21 23 17 18Z"/><path d="M91 8c0 7-5 12-12 12 7 0 12 5 12 12 0-7 5-12 12-12-7 0-12-5-12-12Z"/><path d="M168 16c-5-7-14-1-10 7 3 6 10 11 10 11s7-5 10-11c4-8-5-14-10-7Z"/><path d="M218 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M126 42c-6-8-13-1-8 6 2 3 8 7 8 7s6-4 8-7c5-7-2-14-8-6Z"/></g><g fill="currentColor"><circle cx="58" cy="39" r="2"/><circle cx="140" cy="9" r="1.8"/><circle cx="197" cy="43" r="2"/></g></svg></div><span className="semester"><i /> SEMESTER TRACKER</span></header>
         <div className="page">
           {active === "Overview" && <>
             <section className="welcome">
