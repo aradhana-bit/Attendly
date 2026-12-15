@@ -130,6 +130,22 @@ export default function App() {
   );
 }
 
+
+function BerryBuddy({overall,riskCount,totals,hearts,checkin,message,hugs,onHug,onCheckin}) {
+  const today = new Date().toLocaleDateString("en-CA");
+  const checked = checkin === today;
+  const stage = totals.present >= 15 ? "Berry Superstar" : totals.present >= 5 ? "Blooming Berry" : totals.present >= 1 ? "Little Sprout" : "Berry Seedling";
+  const mood = riskCount > 0 ? "Cheering you on" : totals.total === 0 ? "Excited to meet your subjects" : "Happy and blooming";
+  return <>
+    <section className="welcome"><div><span className="eyebrow">♡ YOUR LITTLE STUDY COMPANION</span><h1>Meet <em>Berry Buddy.</em></h1><p>A tiny friend who celebrates your progress and cheers you on through the semester.</p></div></section>
+    <section className="buddy-hero"><div className="buddy-hero-copy"><span className="eyebrow">YOUR VERY OWN CLASSROOM COMPANION</span><h2>Hiii, bestie! <span>♡</span></h2><p>I'm Berry! I'll be right here for your little wins, your tough days, and every class you show up for. Let's grow together, okay?</p><div className="buddy-level">✿ {stage} · {totals.present} classes attended</div></div><div className="buddy-stage"><div className="buddy-orbit"></div><i className="buddy-star one">✦</i><i className="buddy-star two">✧</i><i className="buddy-star three">♡</i><div className="buddy-pet"><span>🍓</span></div></div></section>
+    <div className="buddy-speech"><small>💌 BERRY'S LITTLE MESSAGE</small><p>{message}</p></div>
+    <section className="buddy-stats"><article className="buddy-stat"><small>Berry hearts collected</small><b>♡ {hearts}</b></article><article className="buddy-stat"><small>Classes you've attended</small><b>{totals.present}</b></article><article className="buddy-stat"><small>Berry's current mood</small><b style={{fontSize:13,marginTop:12}}>{mood}</b></article></section>
+    <div className="buddy-actions"><button onClick={onHug}>♡ Give Berry a hug</button><button onClick={onCheckin} disabled={checked}>{checked ? "✓ Today's treat collected" : "🍓 Give Berry a daily treat (+1 heart)"}</button></div>
+    <p className="buddy-footnote">Your hearts and daily check-in are saved on this device. Attendance progress comes directly from your subject records.</p>
+  </>;
+}
+
 function Empty({onAdd}) {
   return <div className="empty-state"><span>✿</span><h3>Your subject list is waiting.</h3><p>Add your first subject to start tracking attendance.</p><button className="primary-button" onClick={onAdd}>＋ Add subject</button></div>;
 }
