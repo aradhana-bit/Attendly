@@ -1,0 +1,133 @@
+import React, { useEffect, useMemo, useState } from "react";
+
+const KEY = "attendly-clean-start";
+const initial = [];
+const pct = (s) => s.total ? Math.round((s.present / s.total) * 100) : 0;
+const skips = (s) => Math.max(0, Math.floor(s.present / (s.target / 100) - s.total + 1e-9));
+const recovery = (s) => s.target === 100 ? (s.present === s.total ? 0 : null) : Math.max(0, Math.ceil((s.target * s.total / 100 - s.present) / (1 - s.target / 100) - 1e-9));
+
+export default function App() {
+  const [subjects, setSubjects] = useState(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(value) ? value : initial;
+    } catch {
+      return initial;
+    }
+  });
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState("");
+  const [target, setTarget] = useState("75");
+  const [active, setActive] = useState("Overview");
+  const [plannerId, setPlannerId] = useState("");
+  const [missed, setMissed] = useState(1);
+
+  useEffect(() => {
+    localStorage.setItem(KEY, JSON.stringify(subjects));
+  }, [subjects]);
+
+  const totals = useMemo(() => subjects.reduce((a, s) => ({
+    present: a.present + s.present,
+    total: a.total + s.total
+  }), { present: 0, total: 0 }), [subjects]);
+  const overall = totals.total ? Math.round(totals.present / totals.total * 100) : 0;
+  const riskCount = subjects.filter(s => pct(s) < s.target).length;
+  const selected = subjects.find(s => String(s.id) === String(plannerId)) || subjects[0];
+
+  function addSubject(e) {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setSubjects(list => [...list, {
+      id: Date.now(),
+      name: name.trim(),
+      target: Math.min(100, Math.max(1, Number(target) || 75)),
+      present: 0,
+      total: 0
+    }]);
+    setName("");
+    setTarget("75");
+    setShowForm(false);
+  }
+
+  function mark(id, isPresent) {
+    setSubjects(list => list.map(s => s.id === id ? {
+      ...s,
+      total: s.total + 1,
+      present: s.present + (isPresent ? 1 : 0)
+    } : s));
+  }
+
+  function remove(id) {
+    if (window.confirm("Delete this subject and its attendance history?")) {
+      setSubjects(list => list.filter(s => s.id !== id));
+    }
+  }
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark">✿</span> attendly<span className="brand-dot">.</span></a>
+        <p className="side-caption">YOUR WORKSPACE</p>
+        {["Overview", "Subjects", "Smart advisor", "Skip planner"].map((item, i) => (
+          <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
+            <span>{["⌂", "▦", "✧", "◷"][i]}</span>{item}
+            {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
+          </button>
+        ))}
+        <div className="side-quote"><span>☁</span><strong>Small steps count.</strong><p>Keep showing up for yourself. The numbers will follow.</p></div>
+        <div className="side-foot"><span className="avatar">A</span><div><b>My workspace</b><small>Personal tracker</small></div></div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar"><span>Workspace <i>/</i> {active}</span><span className="semester"><i /> SEMESTER TRACKER</span></header>
+        <div className="page">
+          {active === "Overview" && <>
+            <section className="welcome">
+              <div><span className="eyebrow">✦ YOUR SEMESTER, IN SOFT FOCUS</span><h1>Hey there, <em>you've got this.</em></h1><p>A little progress every day adds up. Here's your attendance at a glance.</p></div>
+              <button className="primary-button" onClick={() => setShowForm(true)}>＋ Add subject</button>
+            </section>
+            <section className="stats-grid">
+              <article className="stat-card highlight"><span>Overall attendance <b>◉</b></span><strong>{overall}<small>%</small></strong><div className="progress"><i style={{width: overall + "%"}} /></div><p>{totals.present} attended out of {totals.total} classes</p></article>
+              <article className="stat-card"><span>Safe skip buffer <b>☕</b></span><strong>{subjects.reduce((n,s) => n + skips(s), 0)}<small> classes</small></strong><p>Across all subjects, individually</p></article>
+              <article className="stat-card"><span>Needs attention <b>♡</b></span><strong>{riskCount}<small> subjects</small></strong><p>{riskCount ? "Check your recovery plan." : "You're meeting all your targets."}</p></article>
+            </section>
+            <div className="section-heading"><div><h2>Your subjects</h2><p>Quick actions for the classes you're tracking.</p></div><button className="text-button" onClick={() => setActive("Subjects")}>View all →</button></div>
+            {subjects.length === 0 ? <Empty onAdd={() => setShowForm(true)} /> : <div className="subject-list">{subjects.slice(0,5).map(s => <SubjectRow key={s.id} subject={s} mark={mark} />)}</div>}
+            <div className="tip"><span>✧</span><div><b>Your attendance, your plan.</b><p>Use Smart Advisor to understand your skip buffer and recovery plan.</p></div><button onClick={() => setActive("Smart advisor")}>Explore advisor →</button></div>
+          </>}
+
+          {active === "Subjects" && <>
+            <section className="welcome"><div><span className="eyebrow">▦ YOUR LEARNING LINEUP</span><h1>All your <em>subjects.</em></h1><p>Log each lecture and keep your attendance up to date.</p></div><button className="primary-button" onClick={() => setShowForm(true)}>＋ Add subject</button></section>
+            {subjects.length === 0 ? <Empty onAdd={() => setShowForm(true)} /> : <div className="subject-grid">{subjects.map(s => <article className="subject-card" key={s.id}><div className="card-top"><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><button className="delete-button" onClick={() => remove(s.id)}>Delete</button></div><h3>{s.name}</h3><div className="card-number">{pct(s)}%</div><div className="progress"><i style={{width: pct(s) + "%"}} /></div><div className="card-meta"><span>{s.present} present</span><span>{s.total-s.present} absent</span><span>Target {s.target}%</span></div><p className="skip-note">☕ {skips(s)} safe skips remaining</p><div className="card-actions"><button onClick={() => mark(s.id,true)}>✓ Present</button><button onClick={() => mark(s.id,false)}>× Absent</button></div></article>)}</div>}
+          </>}
+
+          {active === "Smart advisor" && <>
+            <section className="welcome"><div><span className="eyebrow">✧ YOUR PERSONAL ATTENDANCE COACH</span><h1>Your <em>smart advisor.</em></h1><p>Spot risks, understand your buffer, and plan your recovery.</p></div></section>
+            <div className="info-box"><b>How safe skips work</b><p>This is the maximum number of additional classes you could miss and still meet your target, assuming you attend every other upcoming class. It is a calculation, not a recommendation to skip.</p></div>
+            {subjects.length === 0 ? <Empty onAdd={() => setShowForm(true)} /> : <div className="subject-grid">{subjects.map(s => {
+              const needed = recovery(s);
+              return <article className="subject-card" key={s.id}><div className="card-top"><span className="eyebrow">{s.target}% TARGET</span><span className={pct(s) < s.target ? "pill danger" : "pill good"}>{pct(s) < s.target ? "Needs attention" : "On track"}</span></div><h3>{s.name}</h3><div className="advisor-metrics"><div><small>Current</small><b>{pct(s)}%</b></div><div><small>Safe skips</small><b>{skips(s)}</b></div></div><p className="advisor-note">{s.total === 0 ? "Record your first class to start your attendance plan." : pct(s) < s.target ? (needed === null ? "At a 100% target, missed classes cannot be recovered." : "Attend the next " + needed + " consecutive classes to reach your target.") : "You can miss " + skips(s) + " more classes and stay at or above your target if you attend all other classes."}</p></article>;
+            })}</div>}
+          </>}
+
+          {active === "Skip planner" && <>
+            <section className="welcome"><div><span className="eyebrow">◷ THINK BEFORE YOU SKIP</span><h1>Can I miss <em>a class?</em></h1><p>Try a what-if scenario without changing your actual attendance.</p></div></section>
+            {!selected ? <Empty onAdd={() => setShowForm(true)} /> : <section className="planner-card"><label>CHOOSE SUBJECT<select value={selected.id} onChange={e => setPlannerId(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="planner-metrics"><div><small>Current attendance</small><b>{pct(selected)}%</b></div><div><small>Attendance target</small><b>{selected.target}%</b></div></div><label>IF YOU MISS...</label><div className="stepper"><button onClick={() => setMissed(n => Math.max(1,n-1))}>−</button><b>{missed} <small>{missed === 1 ? "class" : "classes"}</small></b><button onClick={() => setMissed(n => Math.min(50,n+1))}>＋</button></div>{(() => {const projected = selected.present / (selected.total + missed) * 100; return <div className="projection"><small>PROJECTED ATTENDANCE</small><strong>{Math.round(projected)}%</strong><div className="progress"><i style={{width: Math.min(100,projected) + "%"}} /></div><p className={projected >= selected.target ? "good-text" : "danger-text"}>{projected >= selected.target ? "✓ This keeps you at or above your target." : "! This would put you below your target."}</p><small>This is only a simulation. Your records won't change.</small></div>;})()}</section>}
+          </>}
+
+          <footer>Made for calmer semesters <span>with ♥ and a little ✿</span></footer>
+        </div>
+      </main>
+
+      {showForm && <div className="modal-backdrop" onMouseDown={e => {if(e.target === e.currentTarget) setShowForm(false);}}><form className="modal" onSubmit={addSubject}><div className="modal-heading"><div><span className="eyebrow">BUILD YOUR SUBJECT LIST</span><h2>Add a subject</h2></div><button type="button" className="close-button" onClick={() => setShowForm(false)}>×</button></div><label>Subject name<input autoFocus value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Database Management Systems" required /></label><label>Minimum attendance target (%)<input type="number" min="1" max="100" value={target} onChange={e => setTarget(e.target.value)} required /></label><div className="modal-actions"><button type="button" className="secondary-button" onClick={() => setShowForm(false)}>Cancel</button><button className="primary-button">Add subject</button></div></form></div>}
+    </div>
+  );
+}
+
+function Empty({onAdd}) {
+  return <div className="empty-state"><span>✿</span><h3>Your subject list is waiting.</h3><p>Add your first subject to start tracking attendance.</p><button className="primary-button" onClick={onAdd}>＋ Add subject</button></div>;
+}
+
+function SubjectRow({subject:s,mark}) {
+  return <div className="subject-row"><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{pct(s)}%</b></div><span className={pct(s)<s.target ? "pill danger" : "pill good"}>{pct(s)<s.target ? "At risk" : "On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
+}
