@@ -1,31 +1,21 @@
-# Attendly 🌷
+# Attendly 2.0 🌷
 
-A pastel, student-friendly attendance companion built with React and Vite.
+A clean, pastel attendance tracker for students, built with React and Vite.
 
 ## Features
-
-- Subject-wise attendance tracking with editable minimum targets.
-- One-tap Present / Absent logging.
-- Smart skip buffer: calculates the maximum additional absences while staying at or above the target, assuming all other future classes are attended.
-- Recovery planner: calculates consecutive classes required to reach the target.
-- What-if simulator that never changes real attendance.
-- Subject search, edit and delete.
-- Responsive pastel dashboard with attendance analytics.
-- Data persists in this browser using localStorage.
+- Subject-wise attendance and configurable attendance targets.
+- One-tap present and absent logging.
+- Safe-skip calculation for each subject.
+- Recovery estimate when attendance is below target.
+- What-if skip planner that never edits real records.
+- Search, edit, and delete subjects.
+- Responsive layout and browser-local persistence.
 
 ## Run locally
-
-```bash
-npm install
-npm run dev
-```
+`npm install`
+`npm run dev`
 
 ## Build
+`npm run build`
 
-```bash
-npm run build
-```
-
-## Note about data
-
-This first release stores data in the current browser. Clearing browser storage or switching devices will not sync records. Cloud accounts and database sync can be added in a later release.
+Data is stored in this browser using localStorage. It does not sync between devices yet.
