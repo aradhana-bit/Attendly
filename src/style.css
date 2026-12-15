@@ -33,3 +33,6 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .page footer{color:#b9aab8}.page footer span{color:#d89bb5}
 .modal{border:1px solid #f4e5ed;border-radius:21px;background:linear-gradient(145deg,#fff,#fff8fb)}.modal-heading h2{color:#705b70}.close-button{background:#fff0f6;color:#b47f9b;border-radius:10px}.modal label{color:#88758a}.modal input{border-color:#f0e3ec;border-radius:10px;background:#fffafd;outline-color:#d8b7d1}
 @media(max-width:720px){.sidebar{background:#fffafd;border-color:#f3e5ed}.nav-link.selected{background:linear-gradient(100deg,#fbe6ef,#f0eaff)}.topbar{background:#fffafd}}
+
+/* Floating hand-drawn accents for the dashboard welcome area */
+.welcome{position:relative;isolation:isolate}.welcome-doodles{position:absolute;z-index:-1;right:145px;top:-24px;width:250px;height:118px;color:#d7aec7;opacity:.72;pointer-events:none}.welcome-doodles svg{width:100%;height:100%;overflow:visible}.welcome-doodles g{vector-effect:non-scaling-stroke}.welcome-doodles g:first-child{stroke:#c9b5df}.welcome-doodles g:nth-child(2){fill:#e4bfd0}.welcome-doodles g:nth-child(3){stroke:#d9a9bd}.welcome-doodles g:nth-child(4){stroke:#d7b6cf}@media(max-width:1000px){.welcome-doodles{right:125px;opacity:.48}}@media(max-width:720px){.welcome-doodles{right:2px;top:-17px;width:145px;height:72px;opacity:.32}}
