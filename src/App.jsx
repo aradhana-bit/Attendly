@@ -25,12 +25,14 @@ export default function App() {
   const [buddyCheckin, setBuddyCheckin] = useState(() => localStorage.getItem("classberry-buddy-checkin") || "");
   const [buddyMessage, setBuddyMessage] = useState("Hiii bestie! I'm Berry. Let's make this semester bloom together!");
   const [buddyHugs, setBuddyHugs] = useState(0);
+  const [buddySnack, setBuddySnack] = useState(() => localStorage.getItem("classberry-buddy-snack") || "strawberry");
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(subjects));
   }, [subjects]);
   useEffect(() => { localStorage.setItem("classberry-buddy-hearts", String(buddyHearts)); }, [buddyHearts]);
   useEffect(() => { localStorage.setItem("classberry-buddy-checkin", buddyCheckin); }, [buddyCheckin]);
+  useEffect(() => { localStorage.setItem("classberry-buddy-snack", buddySnack); }, [buddySnack]);
 
   const totals = useMemo(() => subjects.reduce((a, s) => ({
     present: a.present + s.present,
@@ -122,7 +124,7 @@ export default function App() {
             })}</div>}
           </>}
 
-          {active === "Berry Buddy" && <BerryBuddy riskCount={riskCount} totals={totals} hearts={buddyHearts} checkin={buddyCheckin} message={buddyMessage} onHug={() => { setBuddyHugs(n => n + 1); setBuddyMessage(["Eeee! That made my day! 💗","You're doing amazing, human bean!","One class at a time, we got this! 🍓","Sending you a strawberry-sized hug!"][buddyHugs % 4]); }} onCheckin={() => { const today = new Date().toLocaleDateString("en-CA"); if (buddyCheckin !== today) { setBuddyHearts(n => n + 1); setBuddyCheckin(today); setBuddyMessage("Daily check-in complete! You earned a heart. I'm so proud of you! ✨"); } }} />}
+          {active === "Berry Buddy" && <BerryBuddy riskCount={riskCount} totals={totals} hearts={buddyHearts} checkin={buddyCheckin} message={buddyMessage} snack={buddySnack} onSnack={choice => { setBuddySnack(choice); setBuddyMessage(({berry:"Strawberry snack?! My absolute favourite! 🍓",cookie:"A tiny cookie for a tiny buddy! CRONCH 🍪",tea:"A warm cup of tea? You're the sweetest. 🍵"})[choice]); }} onHug={() => { setBuddyHugs(n => n + 1); setBuddyMessage(["Eeee! That made my day! 💗","You're doing amazing, human bean!","One class at a time, we got this! 🍓","Sending you a strawberry-sized hug!"][buddyHugs % 4]); }} onCheckin={() => { const today = new Date().toLocaleDateString("en-CA"); if (buddyCheckin !== today) { setBuddyHearts(n => n + 1); setBuddyCheckin(today); setBuddyMessage("Daily check-in complete! You earned a heart. I'm so proud of you! ✨"); } }} />}
 
           {active === "Skip planner" && <>
             <section className="welcome"><div><span className="eyebrow">◷ THINK BEFORE YOU SKIP</span><h1>Can I miss <em>a class?</em></h1><p>Try a what-if scenario without changing your actual attendance.</p></div></section>
@@ -139,7 +141,7 @@ export default function App() {
 }
 
 
-function BerryBuddy({overall,riskCount,totals,hearts,checkin,message,hugs,onHug,onCheckin}) {
+function BerryBuddy({riskCount,totals,hearts,checkin,message,snack,onSnack,onHug,onCheckin}) {
   const today = new Date().toLocaleDateString("en-CA");
   const checked = checkin === today;
   const stage = totals.present >= 15 ? "Berry Superstar" : totals.present >= 5 ? "Blooming Berry" : totals.present >= 1 ? "Little Sprout" : "Berry Seedling";
@@ -150,7 +152,9 @@ function BerryBuddy({overall,riskCount,totals,hearts,checkin,message,hugs,onHug,
     <div className="buddy-speech"><small>💌 BERRY'S LITTLE MESSAGE</small><p>{message}</p></div>
     <section className="buddy-stats"><article className="buddy-stat"><small>Berry hearts collected</small><b>♡ {hearts}</b></article><article className="buddy-stat"><small>Classes you've attended</small><b>{totals.present}</b></article><article className="buddy-stat"><small>Berry's current mood</small><b style={{fontSize:13,marginTop:12}}>{mood}</b></article></section>
     <div className="buddy-actions"><button onClick={onHug}>♡ Give Berry a hug</button><button onClick={onCheckin} disabled={checked}>{checked ? "✓ Today's treat collected" : "🍓 Give Berry a daily treat (+1 heart)"}</button></div>
-    <p className="buddy-footnote">Your hearts and daily check-in are saved on this device. Attendance progress comes directly from your subject records.</p>
+    <section className="buddy-play"><div className="buddy-section-title"><div><span className="eyebrow">A LITTLE BREAK</span><h3>Snack time with Berry</h3></div><span>૮ ˶ᵔ ᵕ ᵔ˶ ა</span></div><p>Pick a tiny treat for your buddy. Every snack comes with a new reaction!</p><div className="buddy-snacks"><button className={snack==="berry"?"active":""} onClick={()=>onSnack("berry")}>🍓 <span>Berry bites</span></button><button className={snack==="cookie"?"active":""} onClick={()=>onSnack("cookie")}>🍪 <span>Cookie</span></button><button className={snack==="tea"?"active":""} onClick={()=>onSnack("tea")}>🍵 <span>Cozy tea</span></button></div></section>
+    <section className="buddy-play buddy-scrapbook"><div className="buddy-section-title"><div><span className="eyebrow">YOUR LITTLE COLLECTION</span><h3>Berry's sticker shelf</h3></div><span>✿</span></div><p>Collect hearts from your daily check-ins to unlock keepsake stickers.</p><div className="buddy-stickers">{[{n:"First hello",e:"💌",v:1},{n:"Sweet friend",e:"🧁",v:3},{n:"Berry bestie",e:"🍓",v:5},{n:"Shining star",e:"🌟",v:10}].map(sticker=><div className={hearts>=sticker.v?"buddy-sticker unlocked":"buddy-sticker"} key={sticker.n}><span>{hearts>=sticker.v?sticker.e:"🔒"}</span><small>{sticker.n}</small><i>{sticker.v} {sticker.v===1?"heart":"hearts"}</i></div>)}</div></section>
+    <p className="buddy-footnote">Your hearts, snack choice and daily check-in are saved on this device. Attendance progress comes directly from your subject records.</p>
   </>;
 }
 
