@@ -130,3 +130,28 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .app-shell .attendance-danger .pill,.app-shell .attendance-warning .pill{background:var(--card-soft);color:var(--card-deep)}
 .app-shell .attendance-safe .pill,.app-shell .attendance-perfect .pill{background:var(--card-soft);color:var(--card-deep)}
 @media(prefers-reduced-motion:reduce){.app-shell{transition:none}.app-shell .subject-card[class*="attendance-"],.app-shell .insight-card[class*="attendance-"],.app-shell .forecast-card[class*="attendance-"]{transition:none}}
+
+
+/* ClassBerry keeps its signature pink-lavender identity; attendance colours stay local. */
+.app-shell{--tone-bg:#fffafd;--tone-soft:#f8f5ff;--tone-accent:#b5a2d8;--tone-deep:#806a83;--tone-border:#f1e5ef;--tone-glow:#d8c6eb;background:#fffafd!important;transition:none}
+.app-shell .topbar{border-color:#f1e5ef!important}
+.app-shell .nav-link.selected{background:linear-gradient(100deg,#fbe6ef,#f0eaff)!important;color:#9d789f!important;box-shadow:inset 0 0 0 1px #f1e5ef!important}
+.app-shell .primary-button{background:linear-gradient(110deg,#d99db8,#b5a2d8)!important;box-shadow:0 6px 16px #d99db833!important}
+.app-shell .welcome h1 em,.app-shell .eyebrow{color:#bd8ca8!important}
+.app-shell .stat-card.highlight{background:linear-gradient(135deg,#fff 15%,#fff0f6 65%,#f2edff)!important;border-color:#f2e4ed!important}
+.app-shell .stat-card.highlight>strong,.app-shell .stat-card.highlight>span b{color:#806a83!important}
+.app-shell .stat-card.highlight .progress i{background:linear-gradient(90deg,var(--card-accent,#e7a9c2),var(--card-deep,#b5a2d8))!important}
+.app-shell .berry-note{background:linear-gradient(105deg,#fff1f6,#f4efff 62%,#fff8e9)!important;border-color:#f2e4ed!important}
+.app-shell .berry-note-copy .eyebrow{color:#bd8ca8!important}
+.app-shell .welcome-doodles{color:#d7aec7!important}
+.app-shell .topbar-doodles{color:#d5b1c8!important}
+.app-shell .tip{background:linear-gradient(100deg,#fff0f6,#f2efff 55%,#fff7e9)!important;border-color:#f4e5ee!important}
+.app-shell .subject-card[class*="attendance-"],.app-shell .insight-card[class*="attendance-"],.app-shell .forecast-card[class*="attendance-"]{background:#fff!important;border-color:#f2e7ef!important;box-shadow:0 8px 24px #b99ab50d!important}
+.app-shell .subject-card[class*="attendance-"] .card-number,.app-shell .insight-card[class*="attendance-"] .insight-big,.app-shell .forecast-card[class*="attendance-"]>strong{color:var(--card-deep)!important}
+.app-shell .subject-card[class*="attendance-"] .progress i,.app-shell .forecast-card[class*="attendance-"] .progress i,.app-shell .insight-card[class*="attendance-"] .insight-track i{background:linear-gradient(90deg,var(--card-accent),var(--card-deep))!important}
+.app-shell .subject-card[class*="attendance-"] .subject-symbol{background:var(--card-soft)!important;color:var(--card-deep)!important}
+.app-shell .subject-card[class*="attendance-"] .skip-note{background:var(--card-soft)!important;color:var(--card-deep)!important}
+.app-shell .subject-row[class*="attendance-"] .row-progress .progress i{background:var(--card-accent)!important}
+.app-shell .subject-row[class*="attendance-"] .row-progress>b{color:var(--card-deep)!important}
+.app-shell .attendance-danger .pill,.app-shell .attendance-warning .pill,.app-shell .attendance-safe .pill,.app-shell .attendance-perfect .pill,.app-shell .attendance-untracked .pill{background:var(--card-soft)!important;color:var(--card-deep)!important}
+@media(prefers-reduced-motion:reduce){.app-shell{transition:none}}
