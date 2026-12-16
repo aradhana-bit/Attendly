@@ -86,3 +86,47 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .forecast-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px}.forecast-heading label{display:grid;gap:6px;min-width:125px;font-size:8px;letter-spacing:.8px;color:#a58da2;font-weight:800}.forecast-heading input{width:100%;padding:9px;border:1px solid #f0e3ec;border-radius:9px;background:#fffafd;color:#806a83}.forecast-card>strong{display:block;margin:13px 0 8px;font:800 27px Manrope;color:#806a83}.forecast-card .progress{margin-bottom:9px}.forecast-card>p{margin:0 0 6px;font-size:9px;color:#8f7e91}.forecast-card>small,.forecast-disclaimer{font-size:8px;line-height:1.6;color:#b09eae}.forecast-disclaimer{margin:13px 0 0}
 .scenario-switch{display:flex;gap:8px;margin:9px 0 16px}.scenario-switch button{flex:1;padding:10px;border:1px solid #f0e3ec;border-radius:10px;background:#fff;color:#a38ca3;font-size:10px;font-weight:700}.scenario-switch button.active{background:linear-gradient(110deg,#fbe6ef,#f0eaff);border-color:#e5c9dc;color:#9c789d}.simulation-delta{margin:0 0 8px;font-size:9px;font-weight:800;color:#a184ae}
 @media(max-width:720px){.insights-panel,.forecast-panel{padding:14px}.insights-grid,.forecast-grid{grid-template-columns:1fr}.forecast-heading{align-items:stretch;flex-direction:column}.forecast-heading label{max-width:150px}.insight-breakdown{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Attendance-responsive colour system: the overall palette follows overall attendance,
+   while every subject card keeps its own independent status colour. */
+.app-shell{--tone-bg:#fffafd;--tone-soft:#f8f5ff;--tone-accent:#b5a2d8;--tone-deep:#806a83;--tone-border:#f1e5ef;--tone-glow:#d8c6eb}
+.app-shell.tone-danger{--tone-bg:#fff6f6;--tone-soft:#fff0f0;--tone-accent:#df777d;--tone-deep:#b94e59;--tone-border:#f5d8d9;--tone-glow:#f0b7b9}
+.app-shell.tone-warning{--tone-bg:#fff9f1;--tone-soft:#fff2df;--tone-accent:#e6a04f;--tone-deep:#b8752e;--tone-border:#f4e0c5;--tone-glow:#f3d1a2}
+.app-shell.tone-safe{--tone-bg:#f5fbf6;--tone-soft:#eaf6ed;--tone-accent:#78ad87;--tone-deep:#4f8a61;--tone-border:#d8eadc;--tone-glow:#b9dfc3}
+.app-shell.tone-perfect{--tone-bg:#f4f9ff;--tone-soft:#e8f2ff;--tone-accent:#6c9edb;--tone-deep:#4779b8;--tone-border:#d7e6f8;--tone-glow:#b8d5f5}
+.app-shell.tone-untracked{--tone-bg:#fffafd;--tone-soft:#f8f5ff;--tone-accent:#b5a2d8;--tone-deep:#806a83;--tone-border:#f1e5ef;--tone-glow:#d8c6eb}
+.app-shell{background:var(--tone-bg);transition:background .45s ease}
+.app-shell .topbar{border-color:var(--tone-border)}
+.app-shell .nav-link.selected{background:var(--tone-soft);color:var(--tone-deep);box-shadow:inset 0 0 0 1px var(--tone-border)}
+.app-shell .primary-button{background:linear-gradient(110deg,var(--tone-accent),var(--tone-deep));box-shadow:0 6px 16px color-mix(in srgb,var(--tone-accent) 22%,transparent)}
+.app-shell .welcome h1 em,.app-shell .eyebrow{color:var(--tone-accent)}
+.app-shell .stat-card.highlight{background:linear-gradient(135deg,#fff 12%,var(--tone-soft) 100%);border-color:var(--tone-border)}
+.app-shell .stat-card.highlight>strong,.app-shell .stat-card.highlight>span b{color:var(--tone-deep)}
+.app-shell .stat-card.highlight .progress i{background:linear-gradient(90deg,var(--tone-accent),var(--tone-deep))}
+.app-shell .berry-note{background:linear-gradient(105deg,var(--tone-soft),#fff 75%);border-color:var(--tone-border)}
+.app-shell .berry-note-copy .eyebrow{color:var(--tone-deep)}
+.app-shell .welcome-doodles,.app-shell .topbar-doodles{color:var(--tone-accent)}
+.app-shell .tip{background:linear-gradient(100deg,var(--tone-soft),#fff 85%);border-color:var(--tone-border)}
+.app-shell .attendance-danger{--card-accent:#d96e78;--card-soft:#fff0f0;--card-border:#f2d1d4;--card-deep:#b84d59}
+.app-shell .attendance-warning{--card-accent:#e3a04f;--card-soft:#fff3e2;--card-border:#f2dfc5;--card-deep:#b87935}
+.app-shell .attendance-safe{--card-accent:#78ad87;--card-soft:#eaf6ed;--card-border:#d7eadc;--card-deep:#4f8a61}
+.app-shell .attendance-perfect{--card-accent:#6c9edb;--card-soft:#e8f2ff;--card-border:#d5e5f8;--card-deep:#4779b8}
+.app-shell .attendance-untracked{--card-accent:#b5a2d8;--card-soft:#f5f0fb;--card-border:#e9e0f3;--card-deep:#806a9b}
+.app-shell .subject-card[class*="attendance-"],.app-shell .insight-card[class*="attendance-"],.app-shell .forecast-card[class*="attendance-"]{border-color:var(--card-border);background:linear-gradient(150deg,#fff 45%,var(--card-soft));transition:border-color .3s,background .3s,box-shadow .3s}
+.app-shell .subject-card[class*="attendance-"] .card-number,.app-shell .insight-card[class*="attendance-"] .insight-big,.app-shell .forecast-card[class*="attendance-"]>strong{color:var(--card-deep)}
+.app-shell .subject-card[class*="attendance-"] .progress i,.app-shell .forecast-card[class*="attendance-"] .progress i,.app-shell .insight-card[class*="attendance-"] .insight-track i{background:linear-gradient(90deg,var(--card-accent),var(--card-deep))}
+.app-shell .subject-card[class*="attendance-"] .subject-symbol{background:var(--card-soft);color:var(--card-deep)}
+.app-shell .subject-card[class*="attendance-"] .skip-note{background:var(--card-soft);color:var(--card-deep)}
+.app-shell .subject-row[class*="attendance-"] .row-progress>b{color:var(--card-deep)}
+.app-shell .subject-row.attendance-danger,.app-shell .subject-row.attendance-warning,.app-shell .subject-row.attendance-safe,.app-shell .subject-row.attendance-perfect,.app-shell .subject-row.attendance-untracked{--card-accent:#b5a2d8;--card-deep:#806a83}
+.app-shell .subject-row.attendance-danger{--card-accent:#d96e78;--card-deep:#b84d59}
+.app-shell .subject-row.attendance-warning{--card-accent:#e3a04f;--card-deep:#b87935}
+.app-shell .subject-row.attendance-safe{--card-accent:#78ad87;--card-deep:#4f8a61}
+.app-shell .subject-row.attendance-perfect{--card-accent:#6c9edb;--card-deep:#4779b8}
+.app-shell .subject-row.attendance-untracked{--card-accent:#b5a2d8;--card-deep:#806a9b}
+.app-shell .subject-row[class*="attendance-"] .row-progress .progress i{background:var(--card-accent)}
+.app-shell .subject-row[class*="attendance-"] .subject-symbol{background:color-mix(in srgb,var(--card-accent) 13%,white);color:var(--card-deep)}
+.app-shell .attendance-danger .pill,.app-shell .attendance-warning .pill{background:var(--card-soft);color:var(--card-deep)}
+.app-shell .attendance-safe .pill,.app-shell .attendance-perfect .pill{background:var(--card-soft);color:var(--card-deep)}
+@media(prefers-reduced-motion:reduce){.app-shell{transition:none}.app-shell .subject-card[class*="attendance-"],.app-shell .insight-card[class*="attendance-"],.app-shell .forecast-card[class*="attendance-"]{transition:none}}
