@@ -11,6 +11,9 @@ A clean, pastel attendance tracker for students.
 - Simulate future absences without changing actual records.
 - Responsive layout with browser-local storage.
 
+## Live app
+https://classberry.onrender.com
+
 ## Run locally
 ```bash
 npm install
