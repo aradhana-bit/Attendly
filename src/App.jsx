@@ -161,22 +161,39 @@ function BerryBuddy() {
   const [mood,setMood]=useState(0);
   const [hello,setHello]=useState(false);
   const moods=[
-    {face:"🍓",title:"Hiii, I’m Berry!",line:"Your tiny strawberry friend, here to sprinkle a little sweetness on your day. ♡",tag:"soft-hearted little berry"},
-    {face:"🥰",title:"A little love for you!",line:"Just a reminder that you deserve gentle days, cozy moments and all the good things.",tag:"feeling extra lovey"},
-    {face:"😴",title:"Berry is feeling sleepy...",line:"Let’s slow down, take a breath and make today a little softer. No rush, bestie.",tag:"currently in cozy mode"},
-    {face:"🥹",title:"You came to see me!",line:"Stoppp, you’re making my tiny berry heart so happy. Sending you the biggest hug!",tag:"very happy to see you"}
+    {title:"Hiii, I’m Berry!",line:"I saved you the comfiest little spot in my garden. Come sit with me for a while. ♡",tag:"your tiny strawberry friend"},
+    {title:"You’re my sunshine!",line:"A little reminder that you deserve soft days, warm hugs and lovely things.",tag:"feeling extra cuddly"},
+    {title:"A slow little day",line:"No rush, bestie. Take a breath, get cozy and let the day unfold gently.",tag:"cozy mode: on"},
+    {title:"You came back!",line:"My tiny berry heart just did a happy little flip. Sending you a squishy hug!",tag:"so happy to see you"}
   ];
   const current=moods[mood];
   function visitBerry(){setMood(value=>(value+1)%moods.length);setHello(true);}
   return <>
-    <section className="welcome berry-welcome"><div><span className="eyebrow">A LITTLE CORNER OF COZINESS</span><h1>Berry’s <em>cozy corner.</em></h1><p>A soft little place to say hello, share a smile and hang out with Berry.</p></div></section>
-    <section className="berry-cozy-scene">
-      <div className="berry-float berry-float-one">♡</div><div className="berry-float berry-float-two">✦</div><div className="berry-float berry-float-three">🍓</div><div className="berry-float berry-float-four">♡</div>
-      <div className="berry-cozy-copy"><span className="berry-kicker">YOUR LITTLE STRAWBERRY FRIEND</span><h2>{current.title}</h2><p>{current.line}</p><span className="berry-mood-tag">✿ {current.tag}</span><button className="berry-hello-button" onClick={visitBerry}>{hello?"Say hii again":"Say hii to Berry"} <span>♡</span></button></div>
-      <button className="berry-big-character" onClick={visitBerry} aria-label="Say hello to Berry"><span className="berry-character-halo"></span><span className="berry-character-face">{current.face}</span><span className="berry-character-leaf">✿</span></button>
-      <span className="berry-scene-caption">made of strawberries & sunshine</span>
+    <section className="welcome berry-welcome"><div><span className="eyebrow">A LITTLE CORNER OF COZINESS</span><h1>Berry’s <em>cozy corner.</em></h1><p>A tiny strawberry garden made for soft moments and sweet hellos.</p></div></section>
+    <section className="berry-plush-garden">
+      <span className="garden-cloud cloud-one"></span><span className="garden-cloud cloud-two"></span>
+      <span className="garden-flower flower-one">✿</span><span className="garden-flower flower-two">✿</span><span className="garden-sparkle sparkle-one">✧</span><span className="garden-sparkle sparkle-two">✦</span><span className="garden-heart">♡</span>
+      <div className="berry-plush-copy">
+        <span className="berry-plush-kicker">A NOTE FROM BERRY</span>
+        <div className="berry-speech-bubble"><span className="speech-tail"></span><h2>{current.title}</h2><p>{current.line}</p></div>
+        <span className="berry-plush-caption">{current.tag}</span>
+        <button className="berry-plush-button" onClick={visitBerry}>{hello?"Give Berry another hello":"Say hii to Berry"} <span>♡</span></button>
+      </div>
+      <button className="berry-plush-stage" onClick={visitBerry} aria-label="Give Berry a little hello">
+        <span className="berry-cushion"></span>
+        <span className="berry-plush-shadow"></span>
+        <span className="berry-plush-arm arm-left"></span><span className="berry-plush-arm arm-right"></span>
+        <span className="berry-plush-leg leg-left"></span><span className="berry-plush-leg leg-right"></span>
+        <span className="berry-plush-body">
+          <span className="berry-leaf leaf-a"></span><span className="berry-leaf leaf-b"></span><span className="berry-leaf leaf-c"></span><span className="berry-leaf leaf-d"></span><span className="berry-leaf-stem"></span>
+          <span className="berry-seed seed-a"></span><span className="berry-seed seed-b"></span><span className="berry-seed seed-c"></span><span className="berry-seed seed-d"></span><span className="berry-seed seed-e"></span><span className="berry-seed seed-f"></span><span className="berry-seed seed-g"></span><span className="berry-seed seed-h"></span>
+          <span className="berry-eye eye-left"></span><span className="berry-eye eye-right"></span><span className="berry-cheek cheek-left"></span><span className="berry-cheek cheek-right"></span><span className="berry-smile"></span>
+        </span>
+        <span className="berry-plush-label">Berry ♡</span>
+      </button>
+      <span className="garden-ground-flower ground-one">✿</span><span className="garden-ground-flower ground-two">✿</span>
     </section>
-    <div className="berry-little-note"><span>♡</span><p><b>A tiny reminder from Berry</b><br/>You don’t have to do everything today. Just be kind to yourself, okay?</p><span className="berry-note-flower">✿</span></div>
+    <div className="berry-gentle-reminder"><span>♡</span><p><b>A tiny reminder</b> — You don’t have to do everything today. Just be kind to yourself, okay?</p></div>
   </>;
 }
 function Empty({onAdd}) {
