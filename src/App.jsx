@@ -1,12 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { pct, fmtPct, attendanceTone, skips, recovery, isAtRisk } from "./utils/attendance.js";
 
 const KEY = "attendly-clean-start";
 const initial = [];
-const pct = (s) => s.total ? (s.present / s.total) * 100 : 0;
-const fmtPct = (value) => Number(value).toFixed(2);
-const attendanceTone = (value, target, hasRecords = true) => !hasRecords ? "untracked" : value < 60 ? "danger" : value < target ? "warning" : value >= 95 ? "perfect" : "safe";
-const skips = (s) => Math.max(0, Math.floor(s.present / (s.target / 100) - s.total + 1e-9));
-const recovery = (s) => s.target === 100 ? (s.present === s.total ? 0 : null) : Math.max(0, Math.ceil((s.target * s.total / 100 - s.present) / (1 - s.target / 100) - 1e-9));
 
 export default function App() {
   const [subjects, setSubjects] = useState(() => {
@@ -46,7 +42,7 @@ export default function App() {
     total: a.total + s.total
   }), { present: 0, total: 0 }), [subjects]);
   const overall = totals.total ? (totals.present / totals.total * 100) : 0;
-  const riskCount = subjects.filter(s => s.total > 0 && pct(s) < s.target).length;
+  const riskCount = subjects.filter(isAtRisk).length;
   const selected = subjects.find(s => String(s.id) === String(plannerId)) || subjects[0];
 
   function addSubject(e) {
