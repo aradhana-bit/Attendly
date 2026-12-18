@@ -2,13 +2,13 @@ import React, { useEffect, useState } from "react";
 
 export default function InstallApp() {
   const [prompt, setPrompt] = useState(null);
-  const [ios, setIos] = useState(false);
   const [installed, setInstalled] = useState(false);
+  const [ios, setIos] = useState(false);
 
   useEffect(() => {
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    setInstalled(isStandalone);
-    setIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent) && !isStandalone);
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    setInstalled(standalone);
+    setIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent) && !standalone);
     const capture = event => {
       event.preventDefault();
       setPrompt(event);
@@ -32,9 +32,13 @@ export default function InstallApp() {
       setPrompt(null);
       return;
     }
-    if (ios) window.alert("To install ClassBerry: tap the Share button in Safari, then choose 'Add to Home Screen'.");
+    if (ios) {
+      window.alert("To install ClassBerry, open this page in Safari, tap Share, then choose 'Add to Home Screen'.");
+      return;
+    }
+    window.alert("To install ClassBerry, open your browser menu (⋮ on Chrome or Edge) and choose 'Install ClassBerry' or 'Add to Home screen'.");
   }
 
-  if (installed || (!prompt && !ios)) return null;
-  return <button className="pwa-install-button" onClick={install}>{prompt ? "Install app" : "Add to Home Screen"}</button>;
+  if (installed) return null;
+  return <button className="pwa-install-button" onClick={install}>Install ClassBerry</button>;
 }
