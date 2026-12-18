@@ -27,7 +27,6 @@ export default function App() {
   const [buddyMessage, setBuddyMessage] = useState("Hiii bestie! I'm Berry. Let's make this semester bloom together!");
   const [buddyHugs, setBuddyHugs] = useState(0);
   const [buddySnack, setBuddySnack] = useState(() => localStorage.getItem("classberry-buddy-snack") || "strawberry");
-  const [berryTheme,setBerryTheme]=useState("lavender");
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(subjects)); }, [subjects]);
   useEffect(() => { localStorage.setItem("classberry-buddy-hearts", String(buddyHearts)); }, [buddyHearts]);
@@ -87,11 +86,11 @@ export default function App() {
   }
 
   return (
-    <div className={"app-shell theme-"+berryTheme}>
+    <div className="app-shell theme-lavender">
       <aside className="sidebar">
         <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 11C11 11 7 17 9 25c2 8 8 12 11 12s9-4 11-12c2-8-2-14-11-14Z" fill="#f28eaa"/><path d="M20 12c-1-5-5-7-9-6 1 4 4 7 9 7 1-5 5-7 9-6-1 4-4 7-9 7Z" fill="#86b99a"/><g fill="#fff4c9"><ellipse cx="15" cy="20" rx="1.2" ry="2"/><ellipse cx="24" cy="19" rx="1.2" ry="2"/><ellipse cx="19" cy="27" rx="1.2" ry="2"/><ellipse cx="26" cy="27" rx="1.2" ry="2"/><ellipse cx="13" cy="27" rx="1.2" ry="2"/></g></svg></span> ClassBerry<span className="brand-dot">.</span></a>
         <p className="side-caption">YOUR WORKSPACE</p>
-        {["Overview", "Subjects", "Skip planner", "Smart advisor", "Berry Buddy", "Appearance"].map((item, i) => (
+        {["Overview", "Subjects", "Skip planner", "Smart advisor", "Berry Buddy"].map((item, i) => (
           <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
             <span>{["⌂", "▦", "◷", "✧", "🍓", "🎀"][i]}</span>{item}
             {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
@@ -148,7 +147,6 @@ export default function App() {
             {!selected ? <Empty onAdd={() => setShowForm(true)} /> : <section className="planner-card"><label>CHOOSE SUBJECT<select value={selected.id} onChange={e => setPlannerId(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="planner-metrics"><div><small>Current attendance</small><b>{fmtPct(pct(selected))}%</b></div><div><small>Attendance target</small><b>{selected.target}%</b></div></div><label>WHAT WOULD YOU LIKE TO TEST?</label><div className="scenario-switch"><button className={scenario==="miss"?"active":""} onClick={()=>setScenario("miss")}>× Miss classes</button><button className={scenario==="attend"?"active":""} onClick={()=>setScenario("attend")}>✓ Attend classes</button></div><label>{scenario==="miss"?"IF YOU MISS...":"IF YOU ATTEND..."}</label><div className="stepper"><button onClick={() => setMissed(n => Math.max(1,n-1))}>−</button><b>{missed} <small>{missed === 1 ? "class" : "classes"}</small></b><button onClick={() => setMissed(n => Math.min(50,n+1))}>＋</button></div>{(() => {const total=selected.total+missed;const present=selected.present+(scenario==="attend"?missed:0);const projected=total?present/total*100:0;const rounded=Number(projected.toFixed(2));const delta=rounded-pct(selected);return <div className="projection"><small>PROJECTED ATTENDANCE</small><strong>{fmtPct(rounded)}%</strong><div className="progress"><i style={{width:Math.min(100,projected)+"%"}} /></div><p className={projected >= selected.target ? "good-text" : "danger-text"}>{projected >= selected.target ? "✓ This keeps you at or above your target." : "! This would put you below your target."}</p><div className="simulation-delta">{delta>0?"↑":"↓"} {Math.abs(delta).toFixed(2)} percentage points {delta>0?"higher":delta<0?"lower":"unchanged"} than now</div><small>This is only a simulation. Your records won't change.</small></div>;})()}</section>}
           </>}
 
-          {active === "Appearance" && <FeatureHub active={active} theme={berryTheme} setTheme={setBerryTheme} />}
           <footer>Made for calmer semesters <span>with ♥ and a little ✿</span></footer>
         </div>
       </main>
@@ -189,11 +187,3 @@ function SubjectRow({subject:s,mark}) {
   return <div className={"subject-row attendance-" + attendanceTone(pct(s),s.target,s.total>0)}><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{fmtPct(pct(s))}%</b></div><span className={s.total===0?"pill":pct(s)<s.target?"pill danger":"pill good"}>{s.total===0?"Not started":pct(s)<s.target?"At risk":"On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
 }
 
-function FeatureHub({theme,setTheme}) {
-  useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
-  return <section className="feature-hub">
-    <div className="welcome"><div><span className="eyebrow">A LITTLE CLASSBERRY MAKEOVER</span><h1>Choose your <em>colours.</em></h1><p>Keep the ClassBerry look soft, sweet and simple.</p></div></div>
-    <div className="report-panel"><h2>Choose your ClassBerry colour story</h2><p className="calendar-footnote">Fresh colours, softer contrast and a little more personality.</p><div className="theme-options theme-options-two">{[{id:"lavender",name:"Dark Burgundy",color:"#3b091e",second:"#f1ece8"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
-    <div className="appearance-preview"><div className="appearance-preview-copy"><small>YOUR SELECTED ATMOSPHERE</small><b>{"Dark Burgundy"}</b><span>{"Deep burgundy, warm ivory and muted stone."}</span></div><div className="palette-art palette-art-lavender"><i/><i/><i/><i/><span/></div></div>
-  </section>;
-}
