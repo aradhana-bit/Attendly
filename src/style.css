@@ -430,3 +430,98 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .palette-art-pink i:nth-child(2),.palette-art-lavender i:nth-child(2){background:#7b2445!important}
 .palette-art-pink i:nth-child(3),.palette-art-lavender i:nth-child(3){background:#f1ece8!important}
 .palette-art-pink i:nth-child(4),.palette-art-lavender i:nth-child(4){background:#350817!important}
+
+/* ClassBerry — refined wine & ivory visual system */
+.app-shell.theme-lavender{
+  --wine:#3b091e;--wine-2:#5b1632;--wine-3:#7d3650;--ivory:#f8f5ef;--paper:#fffdf9;--line:#e8dfd3;--muted:#91857d;--gold:#b79a68;
+  background:var(--ivory)!important;color:#392b2d!important;
+}
+.app-shell.theme-lavender .sidebar{background:#fdfbf6!important;border-right:1px solid var(--line)!important;box-shadow:8px 0 28px #3b091e08!important}
+.app-shell.theme-lavender .brand{color:var(--wine)!important}
+.app-shell.theme-lavender .brand-mark{background:#eee6dc!important;color:var(--wine)!important;box-shadow:none!important}
+.app-shell.theme-lavender .brand-dot{color:var(--gold)!important}
+.app-shell.theme-lavender .side-caption{color:#a69a8b!important}
+.app-shell.theme-lavender .nav-link{color:#81756e!important;border-radius:11px!important;transition:background .18s,color .18s,transform .18s}
+.app-shell.theme-lavender .nav-link:hover{background:#f1ece3!important;color:var(--wine)!important}
+.app-shell.theme-lavender .nav-link.selected{background:var(--wine)!important;color:#fffaf2!important;box-shadow:0 5px 14px #3b091e20!important}
+.app-shell.theme-lavender .nav-link b{background:#eee3d5!important;color:var(--wine)!important}
+.app-shell.theme-lavender .side-quote{background:linear-gradient(145deg,#f1ece3,#e9dfd1)!important;border:1px solid #e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .side-quote strong{color:var(--wine)!important}
+.app-shell.theme-lavender .side-quote p{color:#796d63!important}
+.app-shell.theme-lavender .side-foot{border-color:var(--line)!important}
+.app-shell.theme-lavender .avatar{background:var(--wine)!important;color:#fffaf2!important}
+.app-shell.theme-lavender .topbar{background:#fdfbf7!important;border-color:var(--line)!important;color:#8c8077!important;backdrop-filter:blur(14px)}
+.app-shell.theme-lavender .topbar i{color:#c4b8a8!important}
+.app-shell.theme-lavender .semester{background:#f1ece3!important;border-color:#e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .semester i{background:#8b9b75!important}
+.app-shell.theme-lavender .page{background:transparent!important}
+.app-shell.theme-lavender .eyebrow{color:var(--gold)!important}
+.app-shell.theme-lavender .welcome h1,.app-shell.theme-lavender .section-heading h2,.app-shell.theme-lavender .welcome h1 em{color:var(--wine)!important}
+.app-shell.theme-lavender .welcome p,.app-shell.theme-lavender .section-heading p{color:#8e8279!important}
+.app-shell.theme-lavender .primary-button,.app-shell.theme-lavender .buddy-actions button:first-child{background:linear-gradient(120deg,#5b1632,#320718)!important;color:#fffaf3!important;border:1px solid #6e3046!important;box-shadow:0 7px 17px #3b091e24!important}
+.app-shell.theme-lavender .primary-button:hover{background:#260512!important;transform:translateY(-1px)}
+.app-shell.theme-lavender .secondary-button{background:#fffdf9!important;border-color:var(--line)!important;color:var(--wine)!important}
+.app-shell.theme-lavender .stat-card,.app-shell.theme-lavender .subject-card,.app-shell.theme-lavender .planner-card,.app-shell.theme-lavender .subject-list,.app-shell.theme-lavender .report-panel,.app-shell.theme-lavender .insights-panel,.app-shell.theme-lavender .forecast-panel{background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 7px 22px #3b091e08!important}
+.app-shell.theme-lavender .stat-card.highlight{background:linear-gradient(135deg,#fffdf9 35%,#f0e9df)!important;border-color:#e2d5c4!important}
+.app-shell.theme-lavender .stat-card>span,.app-shell.theme-lavender .stat-card p{color:#8e8279!important}
+.app-shell.theme-lavender .stat-card>span b{color:var(--gold)!important}
+.app-shell.theme-lavender .stat-card>strong,.app-shell.theme-lavender .subject-card h3,.app-shell.theme-lavender .row-title b{color:var(--wine)!important}
+.app-shell.theme-lavender .progress,.app-shell.theme-lavender .insight-track{background:#eee8df!important}
+.app-shell.theme-lavender .progress i,.app-shell.theme-lavender .insight-track i{background:linear-gradient(90deg,#9a7656,#4b1029)!important}
+.app-shell.theme-lavender .subject-row{border-color:#eee8df!important}
+.app-shell.theme-lavender .subject-symbol{background:#eee7dc!important;color:var(--wine)!important;border-radius:11px!important}
+.app-shell.theme-lavender .row-title small,.app-shell.theme-lavender .card-meta{color:#94887e!important}
+.app-shell.theme-lavender .pill.good{background:#eaf0e6!important;color:#58734e!important}
+.app-shell.theme-lavender .pill.danger{background:#f5e9e7!important;color:#9b4148!important}
+.app-shell.theme-lavender .row-actions button{background:#f5f1e9!important;border-color:#e8dfd3!important;color:var(--wine)!important}
+.app-shell.theme-lavender .row-actions button+button{color:#9b4148!important}
+.app-shell.theme-lavender .tip,.app-shell.theme-lavender .info-box,.app-shell.theme-lavender .berry-note{background:linear-gradient(115deg,#f1ece3,#fbf8f1)!important;border:1px solid #e8dfd3!important;border-radius:14px!important}
+.app-shell.theme-lavender .tip>span,.app-shell.theme-lavender .tip b,.app-shell.theme-lavender .info-box b,.app-shell.theme-lavender .text-button{color:var(--wine)!important}
+.app-shell.theme-lavender .tip p,.app-shell.theme-lavender .info-box p{color:#81756d!important}
+.app-shell.theme-lavender .tip button{background:#fffdf9!important;border-color:#e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .empty-state{background:#fffdf9!important;border-color:#d8cbbb!important}
+.app-shell.theme-lavender .empty-state>span{color:var(--gold)!important}
+.app-shell.theme-lavender .empty-state h3{color:var(--wine)!important}
+.app-shell.theme-lavender .empty-state p{color:#91857d!important}
+.app-shell.theme-lavender .delete-button{color:#9b4148!important}
+.app-shell.theme-lavender .skip-note{background:#f1ece3!important;color:var(--wine)!important}
+.app-shell.theme-lavender .card-actions button{background:#edf1e9!important;border-color:#dce5d5!important;color:#58734e!important}
+.app-shell.theme-lavender .card-actions button+button{background:#f5e9e7!important;border-color:#ead7d4!important;color:#9b4148!important}
+.app-shell.theme-lavender .advisor-metrics,.app-shell.theme-lavender .planner-metrics,.app-shell.theme-lavender .advisor-note{background:#f5f1e9!important;border:1px solid #e8dfd3!important;color:#74675e!important}
+.app-shell.theme-lavender .advisor-metrics b,.app-shell.theme-lavender .planner-metrics b,.app-shell.theme-lavender .projection>strong{color:var(--wine)!important}
+.app-shell.theme-lavender .planner-card select,.app-shell.theme-lavender .forecast-heading input,.app-shell.theme-lavender .modal input{background:#fffdf9!important;border-color:#e5dacb!important;color:#392b2d!important}
+.app-shell.theme-lavender .stepper button{background:#f1ece3!important;border-color:#e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .projection{background:#fdfbf7!important;border-color:#e8dfd3!important}
+.app-shell.theme-lavender .insights-heading h2,.app-shell.theme-lavender .forecast-heading h2,.app-shell.theme-lavender .insight-big,.app-shell.theme-lavender .forecast-card>strong{color:var(--wine)!important}
+.app-shell.theme-lavender .insight-card,.app-shell.theme-lavender .forecast-card{background:#fffdf9!important;border-color:#eee6db!important}
+.app-shell.theme-lavender .insight-breakdown div{background:#f3eee6!important}
+.app-shell.theme-lavender .insight-breakdown b{color:var(--wine)!important}
+.app-shell.theme-lavender .scenario-switch button.active{background:var(--wine)!important;border-color:var(--wine)!important;color:#fffaf2!important}
+.app-shell.theme-lavender .buddy-hero,.app-shell.theme-lavender .buddy-play{background:linear-gradient(120deg,#f1ece3,#fffdf9 65%,#e9dfd1)!important;border-color:#e5dacb!important}
+.app-shell.theme-lavender .buddy-hero h2,.app-shell.theme-lavender .buddy-hero h2 span,.app-shell.theme-lavender .buddy-section-title h3{color:var(--wine)!important}
+.app-shell.theme-lavender .buddy-hero p,.app-shell.theme-lavender .buddy-play>p{color:#796d63!important}
+.app-shell.theme-lavender .buddy-pet{background:linear-gradient(145deg,#fffdf9,#e9dfd1)!important;box-shadow:0 15px 35px #3b091e18!important}
+.app-shell.theme-lavender .buddy-orbit{border-color:#b9a98f!important}
+.app-shell.theme-lavender .buddy-speech,.app-shell.theme-lavender .buddy-stat{background:#fffdf9!important;border-color:#e8dfd3!important}
+.app-shell.theme-lavender .buddy-speech small,.app-shell.theme-lavender .buddy-speech p,.app-shell.theme-lavender .buddy-stat b{color:var(--wine)!important}
+.app-shell.theme-lavender .buddy-actions button,.app-shell.theme-lavender .buddy-snacks button{background:#fffdf9!important;border-color:#e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .buddy-snacks button.active{background:#eee7dc!important;border-color:#b9a98f!important}
+.app-shell.theme-lavender .buddy-sticker.unlocked{border-color:#b9a98f!important;background:#fffdf9!important}
+.app-shell.theme-lavender .appearance-preview{background:linear-gradient(110deg,#f1ece3,#fffdf9)!important;border-color:#e5dacb!important;color:var(--wine)!important}
+.app-shell.theme-lavender .theme-choice{background:#fffdf9!important;border-color:#e8dfd3!important;color:#5d4c4a!important}
+.app-shell.theme-lavender .theme-choice.active{background:#f1ece3!important;border-color:var(--wine)!important}
+.app-shell.theme-lavender .theme-choice.active b,.app-shell.theme-lavender .theme-choice small{color:var(--wine)!important}
+.app-shell.theme-lavender .modal{background:#fffdf9!important;border:1px solid #e5dacb!important}
+.app-shell.theme-lavender .modal-heading h2{color:var(--wine)!important}
+.app-shell.theme-lavender .modal label{color:#796d63!important}
+.app-shell.theme-lavender .close-button{background:#f1ece3!important;color:var(--wine)!important}
+.app-shell.theme-lavender .page footer{color:#9b9085!important}
+.app-shell.theme-lavender .page footer span{color:var(--gold)!important}
+.app-shell.theme-lavender .topbar-doodles,.app-shell.theme-lavender .welcome-doodles{display:none!important}
+.app-shell.theme-lavender .welcome{isolation:auto}
+.app-shell.theme-lavender .berry-mascot{background:#eee7dc!important;box-shadow:none!important}
+.app-shell.theme-lavender .berry-mascot i,.app-shell.theme-lavender .berry-mascot b,.app-shell.theme-lavender .berry-note-sparkle{color:var(--gold)!important}
+.app-shell.theme-lavender .berry-note-copy p{color:#796d63!important}
+.app-shell.theme-lavender .page{max-width:1320px}
+.app-shell.theme-lavender button:focus-visible,.app-shell.theme-lavender input:focus-visible,.app-shell.theme-lavender select:focus-visible{outline:2px solid #9a7656!important;outline-offset:2px}
+@media(max-width:720px){.app-shell.theme-lavender .sidebar{background:#fdfbf6!important;border-color:#e8dfd3!important}.app-shell.theme-lavender .topbar{background:#fdfbf7!important}.app-shell.theme-lavender .nav-link.selected{background:#3b091e!important;color:#fffaf2!important}}
