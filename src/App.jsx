@@ -27,7 +27,7 @@ export default function App() {
   const [buddyMessage, setBuddyMessage] = useState("Hiii bestie! I'm Berry. Let's make this semester bloom together!");
   const [buddyHugs, setBuddyHugs] = useState(0);
   const [buddySnack, setBuddySnack] = useState(() => localStorage.getItem("classberry-buddy-snack") || "strawberry");
-  const [berryTheme,setBerryTheme]=useState(()=>localStorage.getItem("classberry-theme")||"pink");
+  const [berryTheme,setBerryTheme]=useState("lavender");
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(subjects)); }, [subjects]);
   useEffect(() => { localStorage.setItem("classberry-buddy-hearts", String(buddyHearts)); }, [buddyHearts]);
@@ -193,7 +193,7 @@ function FeatureHub({theme,setTheme}) {
   useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
   return <section className="feature-hub">
     <div className="welcome"><div><span className="eyebrow">A LITTLE CLASSBERRY MAKEOVER</span><h1>Choose your <em>colours.</em></h1><p>Keep the ClassBerry look soft, sweet and simple.</p></div></div>
-    <div className="report-panel"><h2>Choose your ClassBerry colour story</h2><p className="calendar-footnote">Fresh colours, softer contrast and a little more personality.</p><div className="theme-options theme-options-two">{[{id:"pink",name:"Blush & Burgundy",color:"#963653",second:"#f8dce6"},{id:"lavender",name:"Burgundy Velvet",color:"#70233f",second:"#f3d4df"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
-    <div className="appearance-preview"><div className="appearance-preview-copy"><small>YOUR SELECTED ATMOSPHERE</small><b>{theme==="pink"?"Blush & Burgundy":"Burgundy Velvet"}</b><span>{theme==="pink"?"Soft blush pink, rose and rich burgundy accents.":"Deep berry burgundy with delicate pink highlights."}</span></div><div className={"palette-art palette-art-"+theme}><i/><i/><i/><i/><span/></div></div>
+    <div className="report-panel"><h2>Choose your ClassBerry colour story</h2><p className="calendar-footnote">Fresh colours, softer contrast and a little more personality.</p><div className="theme-options theme-options-two">{[{id:"lavender",name:"Dark Burgundy",color:"#3b091e",second:"#f1ece8"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
+    <div className="appearance-preview"><div className="appearance-preview-copy"><small>YOUR SELECTED ATMOSPHERE</small><b>{"Dark Burgundy"}</b><span>{"Deep burgundy, warm ivory and muted stone."}</span></div><div className="palette-art palette-art-lavender"><i/><i/><i/><i/><span/></div></div>
   </section>;
 }
