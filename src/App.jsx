@@ -157,29 +157,37 @@ export default function App() {
 }
 
 
-function BerryBuddy({riskCount,totals,hearts,checkin,message,snack,onSnack,onHug,onCheckin}) {
+function BerryBuddy({riskCount,totals,hearts,checkin,message,onCheckin}) {
   const today=new Date().toLocaleDateString("en-CA");
   const checked=checkin===today;
-  const [accessory,setAccessory]=useState(()=>localStorage.getItem("classberry-buddy-accessory")||"🎀");
-  const [petCount,setPetCount]=useState(0);
-  const [buddyMood,setBuddyMood]=useState("✨");
-  const stage=totals.present>=50?"Berry Superstar":totals.present>=20?"Berry Bestie":totals.present>=5?"Blooming Berry":totals.present>=1?"Little Sprout":"Berry Seedling";
-  const mood=riskCount>0?"your gentle cheerleader":totals.total===0?"curious and excited":totals.present>=20?"over-the-moon happy":"happy and blooming";
-  const outfits=[{e:"🎀",n:"Pink bow"},{e:"🌼",n:"Daisy crown"},{e:"⭐",n:"Star clip"},{e:"🪽",n:"Angel wings"}];
-  const questDone=totals.present>0;
+  const rate=totals.total?totals.present/totals.total*100:0;
+  const status=totals.total===0?"Ready when you are":riskCount>0?"A little attention needed":rate>=85?"Excellent consistency":rate>=75?"Steady progress":"Room to improve";
+  const note=totals.total===0?"Add your subjects and start recording classes. Berry will help you keep an eye on your semester.":riskCount>0?"A few subjects are below their targets. Open Smart Advisor to see exactly how many classes you need to attend.":rate>=75?"Your attendance is in a healthy place. Keep the routine realistic and consistent.":"Small, consistent improvements will make the biggest difference. Check your subject-wise progress.";
   return <>
-    <section className="welcome"><div><span className="eyebrow">♡ YOUR LITTLE STUDY COMPANION</span><h1>Meet <em>Berry Buddy.</em></h1><p>Your tiny campus bestie, here for every class, little win and cozy break.</p></div></section>
-    <section className="buddy-hero buddy-hero-new"><div className="buddy-hero-copy"><span className="eyebrow">BERRY'S LITTLE WORLD</span><h2>Hiii, bestie! <span>♡</span></h2><p>I'm Berry! I'll walk beside you through this semester. Tell me about your day, give me a cuddle, or pick me a cute outfit. We have so many little adventures ahead!</p><div className="buddy-level">✿ {stage} · {totals.present} classes attended</div><div className="buddy-mood-line"><span>{buddyMood}</span> Feeling {mood}</div></div><div className="buddy-stage buddy-stage-new"><div className="buddy-orbit"></div><i className="buddy-star one">✦</i><i className="buddy-star two">✧</i><i className="buddy-star three">♡</i><div className="buddy-pet buddy-pet-new"><span>🍓</span><b>{accessory}</b><i>•ᴗ•</i><small>♡</small></div><div className="buddy-stage-caption">Berry is waving at you!</div></div></section>
-    <div className="buddy-speech buddy-speech-new"><small>💌 BERRY'S LITTLE MESSAGE</small><p>{message}</p><span>“You're doing better than you think.”</span></div>
-    <section className="buddy-stats"><article className="buddy-stat"><small>Berry hearts collected</small><b>♡ {hearts}</b></article><article className="buddy-stat"><small>Classes you've attended</small><b>{totals.present}</b></article><article className="buddy-stat"><small>Berry's current mood</small><b style={{fontSize:13,marginTop:12}}>{mood}</b></article></section>
-    <div className="buddy-actions buddy-actions-new"><button onClick={()=>{setPetCount(n=>n+1);setBuddyMood("🥰");onHug();}}>♡ Give Berry a cuddle</button><button onClick={onCheckin} disabled={checked}>{checked?"✓ Today's heart collected":"🍓 Daily bestie check-in (+1 heart)"}</button><button onClick={()=>{setPetCount(n=>n+1);setBuddyMood("😳");}}>✋ Boop Berry's nose</button></div>
-    <section className="buddy-play buddy-dressup"><div className="buddy-section-title"><div><span className="eyebrow">A TINY MAKEOVER</span><h3>Pick Berry's accessory</h3></div><span>🎀</span></div><p>Choose today's little look. Berry saves the favourite on this device.</p><div className="buddy-outfits">{outfits.map(o=><button key={o.e} className={accessory===o.e?"active":""} onClick={()=>{setAccessory(o.e);localStorage.setItem("classberry-buddy-accessory",o.e);setBuddyMood("🥳");}}><span>{o.e}</span><small>{o.n}</small></button>)}</div></section>
-    <section className="buddy-play"><div className="buddy-section-title"><div><span className="eyebrow">A LITTLE BREAK</span><h3>Snack time with Berry</h3></div><span>૮ ˶ᵔ ᵕ ᵔ˶ ა</span></div><p>Pick a tiny treat and watch Berry's mood change!</p><div className="buddy-snacks"><button className={snack==="berry"?"active":""} onClick={()=>{onSnack("berry");setBuddyMood("😋");}}>🍓 <span>Berry bites</span></button><button className={snack==="cookie"?"active":""} onClick={()=>{onSnack("cookie");setBuddyMood("🍪");}}>🍪 <span>Cookie</span></button><button className={snack==="tea"?"active":""} onClick={()=>{onSnack("tea");setBuddyMood("☕");}}>🍵 <span>Cozy tea</span></button></div></section>
-    <section className="buddy-play buddy-quest"><div className="buddy-section-title"><div><span className="eyebrow">TODAY'S TINY QUEST</span><h3>Little steps, big magic</h3></div><span>🌷</span></div><div className="buddy-quest-row"><span>{questDone?"☑":"♡"}</span><div><b>{questDone?"You showed up today!":"Log your first attended class"}</b><small>{questDone?"Berry is doing a happy dance for you.":"One little class is all it takes to begin."}</small></div><strong>{questDone?"DONE":"+1 bloom"}</strong></div><div className="buddy-quest-row"><span>{checked?"☑":"🍓"}</span><div><b>{checked?"Bestie check-in complete":"Come say hello to Berry"}</b><small>{checked?"Your daily heart is safe with Berry.":"Check in once a day to collect a heart."}</small></div><strong>{checked?"DONE":"+1 heart"}</strong></div></section>
-    <section className="buddy-play buddy-scrapbook"><div className="buddy-section-title"><div><span className="eyebrow">YOUR LITTLE COLLECTION</span><h3>Berry's sticker shelf</h3></div><span>✿</span></div><p>Collect hearts from daily check-ins to unlock keepsake stickers.</p><div className="buddy-stickers">{[{n:"First hello",e:"💌",v:1},{n:"Sweet friend",e:"🧁",v:3},{n:"Berry bestie",e:"🍓",v:5},{n:"Shining star",e:"🌟",v:10},{n:"Forever pals",e:"🧸",v:20}].map(sticker=><div className={hearts>=sticker.v?"buddy-sticker unlocked":"buddy-sticker"} key={sticker.n}><span>{hearts>=sticker.v?sticker.e:"🔒"}</span><small>{sticker.n}</small><i>{sticker.v} {sticker.v===1?"heart":"hearts"}</i></div>)}</div></section>
-    <p className="buddy-footnote">Berry remembers her outfit, your snack choice and daily check-ins on this device. Your attendance is always read from your subject records.</p>
+    <section className="welcome"><div><span className="eyebrow">YOUR SEMESTER COMPANION</span><h1>Berry <em>check-in.</em></h1><p>A calmer space to review your progress, reset your focus and keep moving forward.</p></div></section>
+    <section className="berry-dashboard-hero">
+      <div className="berry-dashboard-copy">
+        <span className="berry-kicker">A NOTE FROM BERRY</span>
+        <h2>One step at a time.</h2>
+        <p>{note}</p>
+        <div className="berry-status-line"><span className={riskCount>0?"berry-status-dot warning":"berry-status-dot"}></span>{status}</div>
+        <div className="berry-checkin-row"><button className="berry-checkin-button" onClick={onCheckin} disabled={checked}>{checked?"✓ Checked in today":"Complete today's check-in"}</button><span>{checked?"You're all caught up for today.":"A small pause to acknowledge your progress."}</span></div>
+      </div>
+      <div className="berry-dashboard-character" aria-label="Berry strawberry companion"><div className="berry-character-glow"></div><div className="berry-character">🍓</div><span className="berry-character-caption">Here with you</span></div>
+    </section>
+    <section className="berry-overview-grid">
+      <article className="berry-overview-card berry-rate-card"><span>OVERALL ATTENDANCE</span><strong>{rate.toFixed(2)}<small>%</small></strong><div className="berry-meter"><i style={{width:Math.min(100,rate)+"%"}}></i></div><p>{totals.present} attended out of {totals.total} recorded classes</p></article>
+      <article className="berry-overview-card"><span>CLASSES ATTENDED</span><strong>{totals.present}</strong><p>Your effort, counted one lecture at a time.</p></article>
+      <article className="berry-overview-card"><span>SUBJECTS TO REVIEW</span><strong>{riskCount}</strong><p>{riskCount?"Open Smart Advisor for a recovery plan.":"No subjects currently flagged as at risk."}</p></article>
+    </section>
+    <section className="berry-reflection-panel">
+      <div className="berry-reflection-heading"><div><span className="eyebrow">YOUR DAILY RESET</span><h3>Keep the next step simple.</h3></div><span className="berry-reflection-mark">✦</span></div>
+      <div className="berry-reflection-content"><div><b>What matters today</b><p>Focus on the next class you can attend. You don't need a perfect week; you need a plan you can actually follow.</p></div><div><b>Your check-in history</b><p>{hearts} {hearts===1?"daily check-in":"daily check-ins"} completed</p></div><div><b>Berry's message</b><p>{message}</p></div></div>
+    </section>
+    <p className="buddy-footnote">Berry uses your attendance totals and daily check-ins saved on this device. Your subject records remain the source of truth.</p>
   </>;
-}function Empty({onAdd}) {
+}
+function Empty({onAdd}) {
   return <div className="empty-state"><span>✿</span><h3>Your subject list is waiting.</h3><p>Add your first subject to start tracking attendance.</p><button className="primary-button" onClick={onAdd}>＋ Add subject</button></div>;
 }
 
