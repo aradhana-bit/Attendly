@@ -210,3 +210,17 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .buddy-quest-row>span{font-size:22px}.buddy-quest-row>div{display:grid;gap:4px;flex:1}.buddy-quest-row b{font-size:10px;color:#806a83}.buddy-quest-row small{font-size:9px;color:#ad9eae}.buddy-quest-row>strong{font-size:9px;color:#bd8ca8}
 @media(max-width:720px){.page-traveler{bottom:7px;transform:scale(.85);animation-duration:22s}.buddy-hero-new .buddy-hero-copy{max-width:100%}.buddy-stage-new{min-height:160px}.buddy-outfits{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-options-two{grid-template-columns:1fr}.appearance-preview{padding:16px}}
 @media(prefers-reduced-motion:reduce){.page-traveler,.traveler-berry,.traveler-feet,.traveler-spark,.buddy-pet-new{animation:none!important}}
+
+
+/* Berry sits in a different cozy corner as the user changes pages. */
+.berry-perch{position:fixed;z-index:16;display:grid;justify-items:center;gap:2px;width:74px;padding:7px 7px 5px;border:1px solid #f0dce9;border-radius:18px 18px 15px 15px;background:linear-gradient(145deg,#fff8fc,#f6f0ff);box-shadow:0 8px 22px #9d789f20;pointer-events:none;animation:berry-perch-pop .45s ease-out both}
+.berry-perch:after{content:"";position:absolute;bottom:-5px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);border-right:1px solid #f0dce9;border-bottom:1px solid #f0dce9;background:#f9f4fb}
+.berry-perch-pet{font-size:28px;line-height:30px;filter:drop-shadow(0 3px 2px #a47d9d30);animation:berry-perch-sway 2.4s ease-in-out infinite}
+.berry-perch small{padding:3px 6px;border-radius:12px;background:#fff;color:#a17f9c;font-size:8px;font-weight:800;white-space:nowrap}
+.berry-perch>i{position:absolute;top:2px;right:7px;color:#d99db8;font-size:12px;font-style:normal}
+.berry-perch-spark{position:absolute;top:0;left:5px;color:#c6a4d7;font-size:11px;animation:traveler-twinkle 1.5s ease-in-out infinite}
+.berry-perch-0{right:22px;bottom:92px}.berry-perch-1{right:24px;top:112px}.berry-perch-2{left:258px;bottom:92px}.berry-perch-3{left:258px;top:112px}
+@keyframes berry-perch-pop{from{opacity:0;transform:translateY(9px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes berry-perch-sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-3px)}}
+@media(max-width:720px){.berry-perch{transform:scale(.84);transform-origin:bottom right}.berry-perch-0{right:10px;bottom:75px}.berry-perch-1{right:10px;top:105px}.berry-perch-2{left:10px;bottom:75px}.berry-perch-3{left:10px;top:105px}}
+@media(prefers-reduced-motion:reduce){.berry-perch,.berry-perch-pet{animation:none!important}}
