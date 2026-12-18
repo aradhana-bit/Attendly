@@ -37,22 +37,15 @@ It is designed to make the numbers useful, not stressful. Percentages are shown 
 | **Safe-skip planner** | Estimate how many upcoming classes you can miss without falling below your target. |
 | **Recovery calculations** | See how many consecutive classes you need to attend to reach your target again. |
 | **Smart Advisor** | Understand which subjects need attention and explore future attendance scenarios. |
-| **Daily attendance** | Mark classes present or absent and review your records. |
-| **Attendance calendar** | Browse attendance history and correct past entries. |
-| **Timetable** | Organise your weekly class schedule with manual entry. |
-| **Timetable photo import** | Use OCR to detect timetable text from an image, then review and edit the detected slots before importing. |
 | **Berry Buddy** | A little companion to make the dashboard feel friendlier. |
 | **Personalisation** | Switch between the **Peach Fizz** and **Blueberry Cream** themes. |
-| **Backup & restore** | Export your subjects, attendance history, timetable, theme and Berry progress to a JSON file, then restore them later. |
 
 ## 🧁 How to use it
 
 1. Open the [ClassBerry app](https://classberry.onrender.com).
 2. Add your subjects and set your attendance target.
-3. Add your weekly timetable, if you want to use it.
 4. Mark each class as **Present** or **Absent**.
 5. Check the dashboard, subject details and Skip Planner to understand your attendance position.
-6. Download a backup from **Appearance → Attendance backup** from time to time.
 
 ## 🎨 The little details
 
@@ -70,15 +63,13 @@ Attendance information is stored in your browser using `localStorage`. This mean
 - Your data stays in that browser on that device.
 - It does not automatically sync to another browser or device.
 - Clearing browser storage can erase your saved data.
-- Use **Appearance → Attendance backup** to export a JSON backup and keep it somewhere safe.
+- Your attendance data is stored in that browser on that device. Clearing browser storage can erase it.
 
-The timetable image is processed in the browser using Tesseract.js OCR. OCR is best-effort: image clarity and timetable layout can affect the result. Always review the detected entries before importing them.
 
 ## 🛠️ Built with
 
 - **React 18** — user interface
 - **Vite 6** — development server and production build
-- **Tesseract.js 7** — in-browser timetable text recognition
 - **Browser localStorage** — local persistence
 - **Node.js test runner** — automated tests
 
