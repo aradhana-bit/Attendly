@@ -12,12 +12,16 @@ export default function App() {
   const [subjects, setSubjects] = useState(() => {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "[]");
-      return Array.isArray(value) ? value : initial;
+      return Array.isArray(value) ? value.map(s => ({...s, legacyPresent:s.legacyPresent??s.present, legacyTotal:s.legacyTotal??s.total, attendanceRecords:Array.isArray(s.attendanceRecords)?s.attendanceRecords:[]})) : initial;
     } catch {
       return initial;
     }
   });
   const [showForm, setShowForm] = useState(false);
+  const [calendarSubject,setCalendarSubject]=useState("all");
+  const [calendarMonth,setCalendarMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  const [calendarDate,setCalendarDate]=useState(()=>new Date().toLocaleDateString("en-CA"));
+  const [undoStack,setUndoStack]=useState([]);
   const [name, setName] = useState("");
   const [target, setTarget] = useState("75");
   const [active, setActive] = useState("Overview");
@@ -61,12 +65,27 @@ export default function App() {
     setShowForm(false);
   }
 
-  function mark(id, isPresent) {
-    setSubjects(list => list.map(s => s.id === id ? {
-      ...s,
-      total: s.total + 1,
-      present: s.present + (isPresent ? 1 : 0)
-    } : s));
+  function saveHistory() { setUndoStack(stack => [...stack, subjects].slice(-30)); }
+  function mark(id,isPresent) {
+    saveHistory();
+    const date=new Date().toLocaleDateString("en-CA");
+    setSubjects(list=>list.map(s=>s.id===id?{...s,total:s.total+1,present:s.present+(isPresent?1:0),attendanceRecords:[...(s.attendanceRecords||[]),{id:Date.now()+Math.random(),date,present:isPresent}]}:s));
+  }
+  function updateRecord(subjectId,recordId,action) {
+    saveHistory();
+    setSubjects(list=>list.map(s=>{
+      if(s.id!==subjectId)return s;
+      const records=s.attendanceRecords||[];
+      const record=records.find(r=>r.id===recordId);
+      if(!record)return s;
+      if(action==="delete")return {...s,total:Math.max(0,s.total-1),present:Math.max(0,s.present-(record.present?1:0)),attendanceRecords:records.filter(r=>r.id!==recordId)};
+      return {...s,present:s.present+(action==="present"?1:0)-(record.present?1:0),attendanceRecords:records.map(r=>r.id===recordId?{...r,present:action==="present"}:r)};
+    }));
+  }
+  function undoLast() {
+    if(!undoStack.length)return;
+    setSubjects(undoStack[undoStack.length-1]);
+    setUndoStack(stack=>stack.slice(0,-1));
   }
 
   function remove(id) {
@@ -80,9 +99,9 @@ export default function App() {
       <aside className="sidebar">
         <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 11C11 11 7 17 9 25c2 8 8 12 11 12s9-4 11-12c2-8-2-14-11-14Z" fill="#f28eaa"/><path d="M20 12c-1-5-5-7-9-6 1 4 4 7 9 7 1-5 5-7 9-6-1 4-4 7-9 7Z" fill="#86b99a"/><g fill="#fff4c9"><ellipse cx="15" cy="20" rx="1.2" ry="2"/><ellipse cx="24" cy="19" rx="1.2" ry="2"/><ellipse cx="19" cy="27" rx="1.2" ry="2"/><ellipse cx="26" cy="27" rx="1.2" ry="2"/><ellipse cx="13" cy="27" rx="1.2" ry="2"/></g></svg></span> ClassBerry<span className="brand-dot">.</span></a>
         <p className="side-caption">YOUR WORKSPACE</p>
-        {["Overview", "Subjects", "Smart advisor", "Berry Buddy", "Skip planner"].map((item, i) => (
+        {["Overview", "Subjects", "Attendance calendar", "Smart advisor", "Berry Buddy", "Skip planner"].map((item, i) => (
           <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
-            <span>{["⌂", "▦", "✧", "🍓", "◷"][i]}</span>{item}
+            <span>{["⌂", "▦", "▤", "✧", "🍓", "◷"][i]}</span>{item}
             {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
           </button>
         ))}
@@ -120,6 +139,7 @@ export default function App() {
             {subjects.length > 0 && <section className="insights-panel"><div className="insights-heading"><div><span className="eyebrow">✿ THE LITTLE DETAILS</span><h2>Subject insights</h2><p>A clearer picture of where each subject stands.</p></div></div><div className="insights-grid">{subjects.map(s => { const current=pct(s); const gap=Math.max(0,s.target-current); const absent=s.total-s.present; const status=s.total===0?"No records yet":current>=s.target?"Target reached":gap<=5?"Close to target":"Needs a recovery plan"; return <article className={"insight-card attendance-" + attendanceTone(current,s.target,s.total>0)} key={s.id}><div className="insight-top"><b>{s.name}</b><span className={current>=s.target?"pill good":"pill danger"}>{status}</span></div><div className="insight-big">{fmtPct(current)}<small>%</small><span> current attendance</span></div><div className="insight-track"><i style={{width:current+"%"}} /></div><div className="insight-breakdown"><div><small>Attended</small><b>{s.present}</b></div><div><small>Absent</small><b>{absent}</b></div><div><small>Target</small><b>{s.target}%</b></div><div><small>Safe skips</small><b>{skips(s)}</b></div></div><p>{s.total===0?"Mark your first class to unlock attendance insights.":current>=s.target? "You're meeting your target. Keep a steady pace.":gap+" percentage points to go. "+(recovery(s)===null?"At a 100% target, missed classes cannot be recovered.":"Attend "+recovery(s)+" consecutive classes to reach your target.")}</p></article>;})}</div></section>}
           </>}
  
+          {active === "Attendance calendar" && <AttendanceCalendar subjects={subjects} selectedSubject={calendarSubject} setSelectedSubject={setCalendarSubject} month={calendarMonth} setMonth={setCalendarMonth} selectedDate={calendarDate} setSelectedDate={setCalendarDate} updateRecord={updateRecord} undoLast={undoLast} canUndo={undoStack.length>0} />}
           {active === "Smart advisor" && <>
             <section className="welcome"><div><span className="eyebrow">✧ YOUR PERSONAL ATTENDANCE COACH</span><h1>Your <em>smart advisor.</em></h1><p>Spot risks, understand your buffer, and plan your recovery.</p></div></section>
             <div className="info-box"><b>How safe skips work</b><p>This is the maximum number of additional classes you could miss and still meet your target, assuming you attend every other upcoming class. It is a calculation, not a recommendation to skip.</p></div>
@@ -162,6 +182,24 @@ function BerryBuddy({riskCount,totals,hearts,checkin,message,snack,onSnack,onHug
     <section className="buddy-play buddy-scrapbook"><div className="buddy-section-title"><div><span className="eyebrow">YOUR LITTLE COLLECTION</span><h3>Berry's sticker shelf</h3></div><span>✿</span></div><p>Collect hearts from your daily check-ins to unlock keepsake stickers.</p><div className="buddy-stickers">{[{n:"First hello",e:"💌",v:1},{n:"Sweet friend",e:"🧁",v:3},{n:"Berry bestie",e:"🍓",v:5},{n:"Shining star",e:"🌟",v:10}].map(sticker=><div className={hearts>=sticker.v?"buddy-sticker unlocked":"buddy-sticker"} key={sticker.n}><span>{hearts>=sticker.v?sticker.e:"🔒"}</span><small>{sticker.n}</small><i>{sticker.v} {sticker.v===1?"heart":"hearts"}</i></div>)}</div></section>
     <p className="buddy-footnote">Your hearts, snack choice and daily check-in are saved on this device. Attendance progress comes directly from your subject records.</p>
   </>;
+}
+
+
+function AttendanceCalendar({subjects,selectedSubject,setSelectedSubject,month,setMonth,selectedDate,setSelectedDate,updateRecord,undoLast,canUndo}) {
+  const first=new Date(month.getFullYear(),month.getMonth(),1),start=new Date(first);
+  start.setDate(1-first.getDay());
+  const days=Array.from({length:42},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d;});
+  const chosen=subjects.filter(s=>selectedSubject==="all"||String(s.id)===String(selectedSubject));
+  const dayRecords=chosen.flatMap(s=>(s.attendanceRecords||[]).filter(r=>r.date===selectedDate).map(r=>({...r,subjectId:s.id,subjectName:s.name})));
+  const status=date=>{const records=chosen.flatMap(s=>(s.attendanceRecords||[]).filter(r=>r.date===date));if(!records.length)return "";return records.every(r=>r.present)?"present":records.every(r=>!r.present)?"absent":"mixed";};
+  return <section className="calendar-page">
+    <div className="welcome calendar-welcome"><div><span className="eyebrow">▤ YOUR ATTENDANCE HISTORY</span><h1>Attendance <em>calendar.</em></h1><p>Tap a date to review or correct your attendance.</p></div><button className="undo-button" onClick={undoLast} disabled={!canUndo}>↶ Undo last change</button></div>
+    <div className="calendar-toolbar"><label>SUBJECT<select value={selectedSubject} onChange={e=>setSelectedSubject(e.target.value)}><option value="all">All subjects</option>{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="month-switch"><button onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))}>‹</button><b>{month.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</b><button onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))}>›</button></div></div>
+    <div className="calendar-card"><div className="calendar-weekdays">{["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=><span key={d}>{d}</span>)}</div><div className="calendar-grid">{days.map((d,i)=>{const iso=d.toLocaleDateString("en-CA"),tone=status(iso);return <button key={i} className={"calendar-day "+(d.getMonth()!==month.getMonth()?"outside ":"")+(selectedDate===iso?"chosen ":"")+(tone||"")} onClick={()=>setSelectedDate(iso)}><span>{d.getDate()}</span>{tone&&<i/>}</button>})}</div><div className="calendar-legend"><span><i className="legend-present"/> Present</span><span><i className="legend-absent"/> Absent</span><span><i className="legend-mixed"/> Mixed</span><span><i className="legend-empty"/> No records</span></div></div>
+    <section className="calendar-details"><div className="calendar-details-head"><div><span className="eyebrow">SELECTED DAY</span><h2>{new Date(selectedDate+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2></div><span className="calendar-count">{dayRecords.length} {dayRecords.length===1?"class":"classes"} logged</span></div>
+    {dayRecords.length===0?<p className="calendar-empty">No date-wise attendance logged for this day. Older totals are preserved and aren't assigned dates automatically.</p>:<div className="calendar-records">{dayRecords.map(r=><article className="calendar-record" key={r.id}><div><b>{r.subjectName}</b><span className={r.present?"record-present":"record-absent"}>{r.present?"✓ Present":"× Absent"}</span></div><div className="record-actions"><button onClick={()=>updateRecord(r.subjectId,r.id,"present")} disabled={r.present}>Present</button><button onClick={()=>updateRecord(r.subjectId,r.id,"absent")} disabled={!r.present}>Absent</button><button className="record-delete" onClick={()=>updateRecord(r.subjectId,r.id,"delete")}>Delete</button></div></article>)}</div>}
+    </section><p className="calendar-footnote">Edits update your subject totals and percentages instantly. Your latest changes can be undone.</p>
+  </section>;
 }
 
 function Empty({onAdd}) {
