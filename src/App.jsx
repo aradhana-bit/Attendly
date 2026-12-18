@@ -38,8 +38,6 @@ export default function App() {
   const [buddyHugs, setBuddyHugs] = useState(0);
   const [buddySnack, setBuddySnack] = useState(() => localStorage.getItem("classberry-buddy-snack") || "strawberry");
   const [berryTheme,setBerryTheme]=useState(()=>localStorage.getItem("classberry-theme")||"pink");
-  const [berrySpot,setBerrySpot]=useState(0);
-  useEffect(()=>{setBerrySpot(Math.floor(Math.random()*4));},[active]);
 
   useEffect(()=>{authClient.getSession().then(({data})=>{const user=data?.user||null;if(user){const saved=localStorage.getItem("classberry-data-"+user.id)||localStorage.getItem(KEY)||"[]";try{setSubjects(JSON.parse(saved));}catch{setSubjects([]);}setAuthUser(user);}setAuthReady(true);}).catch(()=>setAuthReady(true));},[]);
   useEffect(() => {
@@ -125,8 +123,6 @@ export default function App() {
       <main className="main-area">
         <header className="topbar"><span>Workspace <i>/</i> {active}</span><div className="topbar-doodles" aria-hidden="true"><svg viewBox="0 0 240 54"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M17 18c-7-9 5-16 11-7 6-9 18-2 11 7-4 5-11 11-11 11S21 23 17 18Z"/><path d="M91 8c0 7-5 12-12 12 7 0 12 5 12 12 0-7 5-12 12-12-7 0-12-5-12-12Z"/><path d="M168 16c-5-7-14-1-10 7 3 6 10 11 10 11s7-5 10-11c4-8-5-14-10-7Z"/><path d="M218 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M126 42c-6-8-13-1-8 6 2 3 8 7 8 7s6-4 8-7c5-7-2-14-8-6Z"/></g><g fill="currentColor"><circle cx="58" cy="39" r="2"/><circle cx="140" cy="9" r="1.8"/><circle cx="197" cy="43" r="2"/></g></svg></div><span className="semester"><i /> SEMESTER TRACKER</span><button className="signout-button" onClick={leaveAccount}>Sign out ↗</button></header>
         <div className="page">
-          <div className={"berry-perch berry-perch-"+berrySpot} aria-hidden="true"><span className="berry-perch-spark">✦</span><span className="berry-perch-pet">🍓</span><small>{active === "Subjects" ? "You got this!" : active === "Skip planner" ? "Think twice, bestie!" : active === "Smart advisor" ? "I believe in you!" : "Hiii, bestie!"}</small><i>♡</i></div>
-          <div className="page-traveler" aria-hidden="true"><span className="traveler-spark">✦</span><span className="traveler-berry">🍓</span><span className="traveler-feet">⌁ ᵕ ⌁</span><span className="traveler-trail">• · ·</span></div>
           {active === "Overview" && <>
             <section className="welcome">
               <div><span className="eyebrow">✦ YOUR SEMESTER, IN SOFT FOCUS</span><h1>Hey there, <em>you've got this.</em></h1><p>A little progress every day adds up. Here's your attendance at a glance.</p></div>
@@ -275,7 +271,7 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
     </>}
     {active==="Appearance"&&<>
       <div className="report-panel"><h2>Pick your two-colour mood</h2><p className="calendar-footnote">No extra palettes, no colour chaos — just two soft ClassBerry signatures.</p><div className="theme-options theme-options-two">{[{id:"pink",name:"Strawberry Pink",color:"#e7a9c2",second:"#f9e5ee"},{id:"lavender",name:"Lavender Dream",color:"#b5a2d8",second:"#eee8fa"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
-      <div className="appearance-preview"><span>🍓</span><div><b>ClassBerry</b><small>Your semester, in soft focus.</small></div><span>✿ ♡ ✧</span></div>
+      <div className="appearance-preview"><div className="appearance-preview-copy"><small>YOUR SELECTED ATMOSPHERE</small><b>{theme==="pink"?"Strawberry daydream":"Lavender afterglow"}</b><span>{theme==="pink"?"Warm blush, berry cream and a little peach.":"Soft lilac, periwinkle haze and moonlit cream."}</span></div><div className={"palette-art palette-art-"+theme}><i/><i/><i/><i/><span/></div></div>
     </>}
   </section>;
 }
