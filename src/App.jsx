@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { authClient } from "./auth";
 
 const KEY = "attendly-clean-start";
 const initial = [];
@@ -9,6 +10,8 @@ const skips = (s) => Math.max(0, Math.floor(s.present / (s.target / 100) - s.tot
 const recovery = (s) => s.target === 100 ? (s.present === s.total ? 0 : null) : Math.max(0, Math.ceil((s.target * s.total / 100 - s.present) / (1 - s.target / 100) - 1e-9));
 
 export default function App() {
+  const [authUser,setAuthUser]=useState(null);
+  const [authReady,setAuthReady]=useState(false);
   const [subjects, setSubjects] = useState(() => {
     try {
       const value = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -38,9 +41,12 @@ export default function App() {
   const [berrySpot,setBerrySpot]=useState(0);
   useEffect(()=>{setBerrySpot(Math.floor(Math.random()*4));},[active]);
 
+  useEffect(()=>{authClient.getSession().then(({data})=>{const user=data?.user||null;if(user){const saved=localStorage.getItem("classberry-data-"+user.id)||localStorage.getItem(KEY)||"[]";try{setSubjects(JSON.parse(saved));}catch{setSubjects([]);}setAuthUser(user);}setAuthReady(true);}).catch(()=>setAuthReady(true));},[]);
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(subjects));
-  }, [subjects]);
+    if(authUser&&authReady)localStorage.setItem("classberry-data-"+authUser.id, JSON.stringify(subjects));
+  }, [subjects,authUser,authReady]);
+  function enterAccount(user){const saved=localStorage.getItem("classberry-data-"+user.id)||localStorage.getItem(KEY)||"[]";try{setSubjects(JSON.parse(saved));}catch{setSubjects([]);}setAuthUser(user);setAuthReady(true);}
+  async function leaveAccount(){await authClient.signOut();setAuthUser(null);setSubjects([]);localStorage.removeItem(KEY);}
   useEffect(() => { localStorage.setItem("classberry-buddy-hearts", String(buddyHearts)); }, [buddyHearts]);
   useEffect(() => { localStorage.setItem("classberry-buddy-checkin", buddyCheckin); }, [buddyCheckin]);
   useEffect(() => { localStorage.setItem("classberry-buddy-snack", buddySnack); }, [buddySnack]);
@@ -99,6 +105,8 @@ export default function App() {
     }
   }
 
+  if(!authReady)return <div className="auth-screen"><div className="auth-card"><span className="auth-logo">🍓</span><h1>ClassBerry</h1><p>Getting your little study space ready…</p></div></div>;
+  if(!authUser)return <AuthGate onLogin={enterAccount}/>;
   return (
     <div className={"app-shell theme-"+berryTheme}>
       <aside className="sidebar">
@@ -115,7 +123,7 @@ export default function App() {
       </aside>
 
       <main className="main-area">
-        <header className="topbar"><span>Workspace <i>/</i> {active}</span><div className="topbar-doodles" aria-hidden="true"><svg viewBox="0 0 240 54"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M17 18c-7-9 5-16 11-7 6-9 18-2 11 7-4 5-11 11-11 11S21 23 17 18Z"/><path d="M91 8c0 7-5 12-12 12 7 0 12 5 12 12 0-7 5-12 12-12-7 0-12-5-12-12Z"/><path d="M168 16c-5-7-14-1-10 7 3 6 10 11 10 11s7-5 10-11c4-8-5-14-10-7Z"/><path d="M218 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M126 42c-6-8-13-1-8 6 2 3 8 7 8 7s6-4 8-7c5-7-2-14-8-6Z"/></g><g fill="currentColor"><circle cx="58" cy="39" r="2"/><circle cx="140" cy="9" r="1.8"/><circle cx="197" cy="43" r="2"/></g></svg></div><span className="semester"><i /> SEMESTER TRACKER</span></header>
+        <header className="topbar"><span>Workspace <i>/</i> {active}</span><div className="topbar-doodles" aria-hidden="true"><svg viewBox="0 0 240 54"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M17 18c-7-9 5-16 11-7 6-9 18-2 11 7-4 5-11 11-11 11S21 23 17 18Z"/><path d="M91 8c0 7-5 12-12 12 7 0 12 5 12 12 0-7 5-12 12-12-7 0-12-5-12-12Z"/><path d="M168 16c-5-7-14-1-10 7 3 6 10 11 10 11s7-5 10-11c4-8-5-14-10-7Z"/><path d="M218 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path d="M126 42c-6-8-13-1-8 6 2 3 8 7 8 7s6-4 8-7c5-7-2-14-8-6Z"/></g><g fill="currentColor"><circle cx="58" cy="39" r="2"/><circle cx="140" cy="9" r="1.8"/><circle cx="197" cy="43" r="2"/></g></svg></div><span className="semester"><i /> SEMESTER TRACKER</span><button className="signout-button" onClick={leaveAccount}>Sign out ↗</button></header>
         <div className="page">
           <div className={"berry-perch berry-perch-"+berrySpot} aria-hidden="true"><span className="berry-perch-spark">✦</span><span className="berry-perch-pet">🍓</span><small>{active === "Subjects" ? "You got this!" : active === "Skip planner" ? "Think twice, bestie!" : active === "Smart advisor" ? "I believe in you!" : "Hiii, bestie!"}</small><i>♡</i></div>
           <div className="page-traveler" aria-hidden="true"><span className="traveler-spark">✦</span><span className="traveler-berry">🍓</span><span className="traveler-feet">⌁ ᵕ ⌁</span><span className="traveler-trail">• · ·</span></div>
@@ -174,6 +182,18 @@ export default function App() {
   );
 }
 
+
+function AuthGate({onLogin}) {
+  const [email,setEmail]=useState("");
+  const [otp,setOtp]=useState("");
+  const [step,setStep]=useState("email");
+  const [mode,setMode]=useState("signup");
+  const [busy,setBusy]=useState(false);
+  const [notice,setNotice]=useState("");
+  async function sendCode(e){e.preventDefault();setBusy(true);setNotice("");try{const result=await authClient.emailOtp.sendVerificationOtp({email:email.trim().toLowerCase(),type:"sign-in"});if(result.error)throw new Error(result.error.message||"Could not send the code.");setStep("otp");setNotice("Your 6-digit code is on its way. Check your inbox and spam folder.");}catch(error){setNotice(error.message||"Could not send the code. Please try again.");}finally{setBusy(false);}}
+  async function verifyCode(e){e.preventDefault();setBusy(true);setNotice("");try{const result=await authClient.signIn.emailOtp({email:email.trim().toLowerCase(),otp:otp.trim()});if(result.error)throw new Error(result.error.message||"That code didn't work. Try again.");const session=await authClient.getSession();if(!session.data?.user)throw new Error("Verification succeeded, but your session could not be loaded. Please sign in again.");onLogin(session.data.user);}catch(error){setNotice(error.message||"The code could not be verified.");}finally{setBusy(false);}}
+  return <div className="auth-screen"><div className="auth-card"><div className="auth-flower">✿</div><span className="eyebrow">YOUR LITTLE STUDY SPACE</span><div className="auth-logo">🍓</div><h1>Welcome to <em>ClassBerry.</em></h1><p>Attendance plans, little wins, and your own cozy campus corner.</p><div className="auth-tabs"><button className={mode==="signup"?"active":""} onClick={()=>{setMode("signup");setStep("email");setNotice("");}}>Create account</button><button className={mode==="login"?"active":""} onClick={()=>{setMode("login");setStep("email");setNotice("");}}>Log in</button></div>{step==="email"?<form onSubmit={sendCode}><label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email"/></label><button className="primary-button auth-submit" disabled={busy}>{busy?"Sending…":mode==="signup"?"Send signup OTP":"Send login OTP"} ✉</button></form>:<form onSubmit={verifyCode}><label>6-digit verification code<input inputMode="numeric" pattern="[0-9]{6}" maxLength="6" value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="••••••" required autoComplete="one-time-code"/></label><button className="primary-button auth-submit" disabled={busy||otp.length!==6}>{busy?"Verifying…":"Verify & enter ClassBerry"}</button><button type="button" className="auth-back" onClick={()=>{setStep("email");setOtp("");setNotice("");}}>← Change email</button></form>}{notice&&<div className="auth-notice">{notice}</div>}<small className="auth-privacy">A one-time code keeps your account safe. No password needed.</small></div></div>;
+}
 
 function BerryBuddy({riskCount,totals,hearts,checkin,message,snack,onSnack,onHug,onCheckin}) {
   const today=new Date().toLocaleDateString("en-CA");
