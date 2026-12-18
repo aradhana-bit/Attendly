@@ -756,3 +756,7 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 
 
 .cloud-account{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}.cloud-user{font-size:11px;color:var(--muted,#8d7782);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cloud-button{font-size:11px!important;padding:9px 12px!important;white-space:nowrap}.cloud-modal{max-width:430px}.cloud-intro{font-size:13px;line-height:1.6;color:var(--muted,#8d7782);margin:0 0 18px}.cloud-submit{width:100%;margin-top:8px}.cloud-switch{display:block;margin:15px auto 0}.cloud-message{font-size:12px;line-height:1.55;padding:10px 12px;background:#f9edf2;border-radius:12px;color:#75465a;margin-top:14px}.cloud-footnote{font-size:10px;line-height:1.5;color:#9b8790;margin:14px 0 0}.topbar{gap:12px}@media(max-width:760px){.cloud-user{display:none}.cloud-account{gap:5px}.cloud-button{padding:8px 9px!important;font-size:10px!important}.topbar{flex-wrap:wrap}.cloud-account{margin-left:auto}}
+
+.pwa-install-button{position:fixed;right:22px;bottom:22px;z-index:20;border:0;border-radius:999px;padding:12px 19px;background:#8b5870;color:#fff;font:800 12px Nunito,sans-serif;box-shadow:0 8px 24px rgba(105,65,84,.22);transition:transform .2s,box-shadow .2s}
+.pwa-install-button:hover{transform:translateY(-2px);box-shadow:0 11px 28px rgba(105,65,84,.28)}
+@media(max-width:600px){.pwa-install-button{right:14px;bottom:14px;padding:11px 16px}}
