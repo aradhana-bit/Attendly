@@ -385,3 +385,19 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 
 /* Center the ClassBerry logo and title in the sidebar header */
 .sidebar .brand{width:100%;justify-content:center;padding:0;text-align:center}
+
+/* ClassBerry pink + burgundy colour stories */
+.app-shell.theme-pink{--berry-accent:#963653;--berry-accent-2:#d87596;--berry-ink:#63243d;--berry-wash:#fff0f5;--berry-page:#fff8fa;--berry-card:#fff;--berry-border:#f0cbd8;--berry-glow:#f8dce6;background:radial-gradient(ellipse at 8% 4%,#f9dce6 0,transparent 35%),radial-gradient(ellipse at 90% 18%,#fceaf0 0,transparent 32%),#fff8fa!important}
+.app-shell.theme-lavender{--berry-accent:#70233f;--berry-accent-2:#b44e70;--berry-ink:#4d172d;--berry-wash:#f9e8ee;--berry-page:#fff7f9;--berry-card:#fff;--berry-border:#e8c1cf;--berry-glow:#f1d5df;background:radial-gradient(ellipse at 8% 4%,#f3d4df 0,transparent 35%),radial-gradient(ellipse at 90% 18%,#fbe8ee 0,transparent 32%),#fff7f9!important}
+.app-shell.theme-pink .semester{background:#fff0f5!important;border-color:#f0cbd8!important;color:#963653!important}
+.app-shell.theme-lavender .semester{background:#f9e8ee!important;border-color:#e8c1cf!important;color:#70233f!important}
+.app-shell.theme-pink .card-actions button:first-child{background:#fff0f5!important;border-color:#f0cbd8!important;color:#963653!important}
+.app-shell.theme-pink .card-actions button+button{background:#fff7f9!important;border-color:#f0dce4!important;color:#8d4961!important}
+.app-shell.theme-lavender .card-actions button:first-child{background:#f9e8ee!important;border-color:#e8c1cf!important;color:#70233f!important}
+.app-shell.theme-lavender .card-actions button+button{background:#fff2f5!important;border-color:#edd3dc!important;color:#87344f!important}
+.app-shell.theme-pink .buddy-hero-new,.app-shell.theme-pink .buddy-speech-new{background:linear-gradient(115deg,#fce6ed,#fff1f5 62%,#fff8fa)!important}
+.app-shell.theme-lavender .buddy-hero-new,.app-shell.theme-lavender .buddy-speech-new{background:linear-gradient(115deg,#f3dce5,#f9e8ee 62%,#fff5f7)!important}
+.palette-art-pink i:nth-child(1){background:#963653}.palette-art-pink i:nth-child(2){background:#d87596}.palette-art-pink i:nth-child(3){background:#fff0f5}.palette-art-pink i:nth-child(4){background:#63243d}
+.palette-art-lavender i:nth-child(1){background:#70233f}.palette-art-lavender i:nth-child(2){background:#b44e70}.palette-art-lavender i:nth-child(3){background:#f9e8ee}.palette-art-lavender i:nth-child(4){background:#4d172d}
+.app-shell.theme-pink .theme-options-two .theme-choice.active{background:linear-gradient(115deg,#fff0f5,#fce6ed)!important}
+.app-shell.theme-lavender .theme-options-two .theme-choice.active{background:linear-gradient(115deg,#f9e8ee,#f3dce5)!important}
