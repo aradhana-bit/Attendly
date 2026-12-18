@@ -102,9 +102,9 @@ export default function App() {
       <aside className="sidebar">
         <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 11C11 11 7 17 9 25c2 8 8 12 11 12s9-4 11-12c2-8-2-14-11-14Z" fill="#f28eaa"/><path d="M20 12c-1-5-5-7-9-6 1 4 4 7 9 7 1-5 5-7 9-6-1 4-4 7-9 7Z" fill="#86b99a"/><g fill="#fff4c9"><ellipse cx="15" cy="20" rx="1.2" ry="2"/><ellipse cx="24" cy="19" rx="1.2" ry="2"/><ellipse cx="19" cy="27" rx="1.2" ry="2"/><ellipse cx="26" cy="27" rx="1.2" ry="2"/><ellipse cx="13" cy="27" rx="1.2" ry="2"/></g></svg></span> ClassBerry<span className="brand-dot">.</span></a>
         <p className="side-caption">YOUR WORKSPACE</p>
-        {["Overview", "Subjects", "Daily attendance", "Timetable", "Attendance calendar", "Smart advisor", "Berry Buddy", "Skip planner", "Attendance garden", "Appearance"].map((item, i) => (
+        {["Overview", "Subjects", "Skip planner", "Daily attendance", "Timetable", "Attendance calendar", "Smart advisor", "Berry Buddy", "Appearance"].map((item, i) => (
           <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
-            <span>{["⌂", "▦", "☀", "▦", "▤", "✧", "🍓", "◷", "🌷", "🎀"][i]}</span>{item}
+            <span>{["⌂", "▦", "◷", "☀", "▦", "▤", "✧", "🍓", "🎀"][i]}</span>{item}
             {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
           </button>
         ))}
@@ -125,7 +125,7 @@ export default function App() {
             </section>
             <div className="berry-note">
               <div className="berry-mascot" aria-hidden="true"><span>🍓</span><i>✦</i><b>♡</b></div>
-              <div className="berry-note-copy"><span className="eyebrow">A LITTLE NOTE FROM BERRY</span><p>{subjects.length === 0 ? "Your semester garden is ready. Add a subject and let's help it bloom!" : riskCount > 0 ? "No worries, little steps make a comeback. Check your Smart Advisor and take it one class at a time." : totals.total === 0 ? "Your first class is waiting to be counted. You've got this, one lecture at a time!" : "Look at you showing up! Keep watering your goals with one class at a time."}</p></div>
+              <div className="berry-note-copy"><span className="eyebrow">A LITTLE NOTE FROM BERRY</span><p>{subjects.length === 0 ? "Your semester space is ready. Add a subject and let's make this semester easier!" : riskCount > 0 ? "No worries, little steps make a comeback. Check your Smart Advisor and take it one class at a time." : totals.total === 0 ? "Your first class is waiting to be counted. You've got this, one lecture at a time!" : "Look at you showing up! Keep watering your goals with one class at a time."}</p></div>
               <span className="berry-note-sparkle" aria-hidden="true">✿</span>
             </div>
             <section className="stats-grid">
@@ -162,7 +162,7 @@ export default function App() {
             {!selected ? <Empty onAdd={() => setShowForm(true)} /> : <section className="planner-card"><label>CHOOSE SUBJECT<select value={selected.id} onChange={e => setPlannerId(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="planner-metrics"><div><small>Current attendance</small><b>{fmtPct(pct(selected))}%</b></div><div><small>Attendance target</small><b>{selected.target}%</b></div></div><label>WHAT WOULD YOU LIKE TO TEST?</label><div className="scenario-switch"><button className={scenario==="miss"?"active":""} onClick={()=>setScenario("miss")}>× Miss classes</button><button className={scenario==="attend"?"active":""} onClick={()=>setScenario("attend")}>✓ Attend classes</button></div><label>{scenario==="miss"?"IF YOU MISS...":"IF YOU ATTEND..."}</label><div className="stepper"><button onClick={() => setMissed(n => Math.max(1,n-1))}>−</button><b>{missed} <small>{missed === 1 ? "class" : "classes"}</small></b><button onClick={() => setMissed(n => Math.min(50,n+1))}>＋</button></div>{(() => {const total=selected.total+missed;const present=selected.present+(scenario==="attend"?missed:0);const projected=total?present/total*100:0;const rounded=Number(projected.toFixed(2));const delta=rounded-pct(selected);return <div className="projection"><small>PROJECTED ATTENDANCE</small><strong>{fmtPct(rounded)}%</strong><div className="progress"><i style={{width:Math.min(100,projected)+"%"}} /></div><p className={projected >= selected.target ? "good-text" : "danger-text"}>{projected >= selected.target ? "✓ This keeps you at or above your target." : "! This would put you below your target."}</p><div className="simulation-delta">{delta>0?"↑":"↓"} {Math.abs(delta).toFixed(2)} percentage points {delta>0?"higher":delta<0?"lower":"unchanged"} than now</div><small>This is only a simulation. Your records won't change.</small></div>;})()}</section>}
           </>}
 
-          {["Daily attendance","Timetable","Attendance garden","Appearance"].includes(active) && <FeatureHub active={active} subjects={subjects} mark={mark} theme={berryTheme} setTheme={setBerryTheme} />}
+          {["Daily attendance","Timetable","Appearance"].includes(active) && <FeatureHub active={active} subjects={subjects} mark={mark} theme={berryTheme} setTheme={setBerryTheme} />}
           <footer>Made for calmer semesters <span>with ♥ and a little ✿</span></footer>
         </div>
       </main>
@@ -234,7 +234,7 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
   useEffect(()=>{localStorage.setItem("classberry-timetable",JSON.stringify(schedule))},[schedule]);
   useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
   function addSchedule(e){e.preventDefault();if(!scheduleSubject)return;setSchedule(v=>[...v,{id:Date.now(),day,subject:scheduleSubject,start,end,room}]);setRoom("")}
-  const heading={"Daily attendance":["YOUR DAY, ONE CLASS AT A TIME","Today's attendance"],"Timetable":["YOUR WEEK AT A GLANCE","Class timetable"],"Attendance garden":["EVERY CLASS HELPS YOU BLOOM","Your attendance garden"],"Appearance":["A LITTLE CLASSBERRY MAKEOVER","Choose your colours"]}[active];
+  const heading={"Daily attendance":["YOUR DAY, ONE CLASS AT A TIME","Today's attendance"],"Timetable":["YOUR WEEK AT A GLANCE","Class timetable"],"Appearance":["A LITTLE CLASSBERRY MAKEOVER","Choose your colours"]}[active];
   return <section className="feature-hub">
     <div className="welcome"><div><span className="eyebrow">{heading[0]}</span><h1>{heading[1].split(" ")[0]} <em>{heading[1].split(" ").slice(1).join(" ")}</em></h1><p>{active==="Appearance"?"Keep the ClassBerry look soft, sweet and simple.":"Little steps add up. Your progress is saved as you go."}</p></div></div>
     {active==="Daily attendance"&&<>
@@ -245,11 +245,6 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
     {active==="Timetable"&&<>
       <form className="planner-card timetable-form" onSubmit={addSchedule}><label>DAY<select value={day} onChange={e=>setDay(e.target.value)}>{weekdays.map(d=><option key={d}>{d}</option>)}</select></label><label>SUBJECT<select value={scheduleSubject} onChange={e=>setScheduleSubject(e.target.value)}>{subjects.map(s=><option key={s.id} value={s.name}>{s.name}</option>)}</select></label><div className="timetable-inputs"><label>START<input type="time" value={start} onChange={e=>setStart(e.target.value)}/></label><label>END<input type="time" value={end} onChange={e=>setEnd(e.target.value)}/></label><label>ROOM (OPTIONAL)<input value={room} onChange={e=>setRoom(e.target.value)} placeholder="e.g. Lab 2"/></label></div><button className="primary-button" disabled={!subjects.length}>＋ Add to timetable</button></form>
       {weekdays.map(d=><section className="report-panel" key={d}><div className="section-heading"><div><h2>{d}{d===currentDay?" · Today":""}</h2><p>Your scheduled classes</p></div></div>{schedule.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start)).length?<div className="schedule-list">{schedule.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start)).map(s=><article className="schedule-row" key={s.id}><div><b>{s.subject}</b><small>{s.start} – {s.end}{s.room?" · "+s.room:""}</small></div><button className="delete-button" onClick={()=>setSchedule(v=>v.filter(x=>x.id!==s.id))}>Remove</button></article>)}</div>:<p className="calendar-empty">No classes added for this day yet.</p>}</section>)}
-    </>}
-    {active==="Attendance garden"&&<>
-      <div className="garden-hero"><div className="garden-art">🌷🌼🌸🌱</div><div><span className="eyebrow">YOUR LITTLE PROGRESS PATCH</span><h2>{attended>=50?"A whole little meadow!":attended>=20?"Your garden is blooming!":attended>=5?"Your first flowers are growing!":"A tiny seed is waiting."}</h2><p>Every attended class helps your garden grow. Keep showing up, one lecture at a time.</p></div></div>
-      <div className="garden-grid">{flowers.map(x=><article className={attended>=x.v?"garden-item grown":"garden-item"} key={x.n}><span>{attended>=x.v?x.e:"🔒"}</span><b>{x.n}</b><small>{x.v} attended classes</small></article>)}</div>
-      <div className="report-panel"><h2>Your attendance progress</h2><strong className="streak-number">🌷 {attended} little wins</strong><p className="calendar-footnote">Every present mark helps your garden grow. Come back after each class to see new flowers bloom.</p></div>
     </>}
     {active==="Appearance"&&<>
       <div className="report-panel"><h2>Pick your two-colour mood</h2><p className="calendar-footnote">No extra palettes, no colour chaos — just two soft ClassBerry signatures.</p><div className="theme-options theme-options-two">{[{id:"pink",name:"Strawberry Pink",color:"#e7a9c2",second:"#f9e5ee"},{id:"lavender",name:"Lavender Dream",color:"#b5a2d8",second:"#eee8fa"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
