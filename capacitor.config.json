@@ -1,0 +1,6 @@
+{
+  "appId": "com.classberry.app",
+  "appName": "ClassBerry",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
