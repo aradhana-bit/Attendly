@@ -301,3 +301,50 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .app-shell.theme-lavender .theme-options-two .theme-choice.active{background:linear-gradient(115deg,#eef3ff,#f3f8ff)!important}
 @media(max-width:720px){.appearance-preview{min-height:145px;padding:20px;gap:10px}.appearance-preview-copy{max-width:65%}.appearance-preview-copy>b{font-size:19px}.palette-art{width:115px;transform:scale(.72);transform-origin:center right}.palette-art i{width:48px;height:48px;margin-left:-16px}}
 @media(prefers-reduced-motion:reduce){.theme-options-two .theme-choice{transition:none}}
+
+
+/* Phase 1 polish: restore clear palette tokens, responsive navigation and useful import controls. */
+.app-shell.theme-pink{--berry-accent:#d97958;--berry-accent-2:#f0ad83;--berry-ink:#754b43;--berry-wash:#fff1e8;--berry-page:#fffaf5;--berry-card:#fff;--berry-border:#f2d9c9;--berry-glow:#ffe5d4;background:radial-gradient(ellipse at 8% 4%,#ffe1cc 0,transparent 35%),radial-gradient(ellipse at 90% 18%,#fff0d9 0,transparent 32%),#fffaf5!important}
+.app-shell.theme-lavender{--berry-accent:#6079b8;--berry-accent-2:#9db4e9;--berry-ink:#3e5078;--berry-wash:#eef3ff;--berry-page:#f8faff;--berry-card:#fff;--berry-border:#d8e2f5;--berry-glow:#e3ebff;background:radial-gradient(ellipse at 8% 4%,#e1eaff 0,transparent 35%),radial-gradient(ellipse at 90% 18%,#e8f1ff 0,transparent 32%),#f8faff!important}
+.app-shell.theme-pink .topbar,.app-shell.theme-lavender .topbar{background:color-mix(in srgb,var(--berry-card) 92%,var(--berry-wash))!important;border-color:var(--berry-border)!important}
+.app-shell.theme-pink .sidebar,.app-shell.theme-lavender .sidebar{background:color-mix(in srgb,var(--berry-card) 94%,var(--berry-wash))!important;border-color:var(--berry-border)!important}
+.app-shell.theme-pink .brand,.app-shell.theme-lavender .brand,.app-shell.theme-pink .welcome h1,.app-shell.theme-lavender .welcome h1,.app-shell.theme-pink .section-heading h2,.app-shell.theme-lavender .section-heading h2{color:var(--berry-ink)!important}
+.app-shell.theme-pink .welcome h1 em,.app-shell.theme-lavender .welcome h1 em,.app-shell.theme-pink .eyebrow,.app-shell.theme-lavender .eyebrow{color:var(--berry-accent)!important}
+.app-shell.theme-pink .nav-link.selected,.app-shell.theme-lavender .nav-link.selected{background:var(--berry-wash)!important;color:var(--berry-accent)!important;box-shadow:inset 0 0 0 1px var(--berry-border)!important}
+.app-shell.theme-pink .primary-button,.app-shell.theme-lavender .primary-button{background:linear-gradient(115deg,var(--berry-accent-2),var(--berry-accent))!important;box-shadow:0 7px 18px color-mix(in srgb,var(--berry-accent) 22%,transparent)!important}
+.app-shell.theme-pink .stat-card,.app-shell.theme-lavender .stat-card,.app-shell.theme-pink .subject-card,.app-shell.theme-lavender .subject-card,.app-shell.theme-pink .planner-card,.app-shell.theme-lavender .planner-card,.app-shell.theme-pink .report-panel,.app-shell.theme-lavender .report-panel,.app-shell.theme-pink .calendar-card,.app-shell.theme-lavender .calendar-card,.app-shell.theme-pink .calendar-details,.app-shell.theme-lavender .calendar-details{border-color:var(--berry-border)!important}
+.app-shell.theme-pink .berry-note,.app-shell.theme-lavender .berry-note,.app-shell.theme-pink .tip,.app-shell.theme-lavender .tip,.app-shell.theme-pink .info-box,.app-shell.theme-lavender .info-box{background:linear-gradient(110deg,var(--berry-wash),var(--berry-glow))!important;border-color:var(--berry-border)!important}
+.app-shell.theme-pink .semester,.app-shell.theme-lavender .semester{background:var(--berry-wash)!important;border-color:var(--berry-border)!important;color:var(--berry-accent)!important}
+.app-shell.theme-pink .card-actions button:first-child{background:#fff1e8!important;border-color:#f2d9c9!important;color:#b96b50!important}
+.app-shell.theme-pink .card-actions button+button{background:#fff7f0!important;border-color:#f2e2d7!important;color:#a97965!important}
+.app-shell.theme-lavender .card-actions button:first-child{background:#eef3ff!important;border-color:#d8e2f5!important;color:#6079b8!important}
+.app-shell.theme-lavender .card-actions button+button{background:#f3f6ff!important;border-color:#e0e8f7!important;color:#7186bd!important}
+.backup-panel{margin-top:16px}
+.backup-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.backup-actions .file-import{display:inline-flex;align-items:center}
+.ocr-edit-row{display:grid;grid-template-columns:1fr 1.5fr .8fr .8fr auto;align-items:end;gap:9px;padding:12px;border:1px solid #f1e7ef;border-radius:12px;background:#fffafd}
+.ocr-edit-row label{display:grid;gap:5px;color:#a58da2;font-size:8px;font-weight:800;letter-spacing:.6px}
+.ocr-edit-row input,.ocr-edit-row select{width:100%;min-width:0;padding:9px;border:1px solid #f0e3ec;border-radius:9px;background:#fff;color:#806a83;font-size:10px}
+.ocr-edit-row .delete-button{padding:9px}
+@media(max-width:720px){
+  .sidebar{inset:auto 0 0 0;width:100%;height:auto;max-height:78px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));display:flex;flex-direction:row;align-items:stretch;gap:3px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid var(--berry-border,#f1e5ef);background:#fff!important;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .sidebar .brand,.sidebar .side-caption,.sidebar .side-quote,.sidebar .side-foot{display:none}
+  .sidebar .nav-link{flex:0 0 76px;min-width:68px;height:52px;margin:0;padding:5px 4px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;font-size:8px;white-space:nowrap}
+  .sidebar .nav-link>span{width:auto;font-size:16px;line-height:18px}
+  .sidebar .nav-link b{position:absolute;top:2px;margin-left:28px;padding:2px 5px}
+  .main-area{margin-left:0;padding-bottom:82px}
+  .topbar{height:56px;padding:0 15px}
+  .page{padding:24px 15px 18px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stats-grid .stat-card:first-child{grid-column:1/-1}
+  .subject-grid{grid-template-columns:1fr}
+  .subject-row{flex-wrap:wrap}
+  .row-progress{width:100%;order:4}
+  .row-actions{margin-left:auto}
+  .backup-actions{align-items:stretch;flex-direction:column}
+  .backup-actions>*{width:100%;text-align:center;justify-content:center}
+  .ocr-edit-row{grid-template-columns:1fr 1fr}
+  .ocr-edit-row .delete-button{justify-self:start}
+}
+@media(max-width:390px){.sidebar .nav-link{flex-basis:70px;min-width:64px}.stats-grid{gap:9px}.stat-card{padding:14px}.welcome{align-items:flex-start;flex-direction:column}.welcome .primary-button{align-self:flex-start}}
