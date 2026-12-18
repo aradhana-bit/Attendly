@@ -119,7 +119,7 @@ export default function App() {
       if (!window.confirm("Restore this backup? Your current subjects and attendance will be replaced.")) return;
       saveHistory();
       setSubjects(backup.subjects.map((item,index) => ({ ...item, id: item.id ?? Date.now()+index, present: Number(item.present), total: Number(item.total), target: Number(item.target), attendanceRecords: Array.isArray(item.attendanceRecords) ? item.attendanceRecords : [] })));
-      if (Array.isArray(backup.timetable)) localStorage.setItem("classberry-timetable", JSON.stringify(backup.timetable));
+      if (Array.isArray(backup.timetable)) { localStorage.setItem("classberry-timetable", JSON.stringify(backup.timetable)); window.dispatchEvent(new CustomEvent("classberry:backup-restored", { detail: { timetable: backup.timetable } })); }
       if (backup.theme === "pink" || backup.theme === "lavender") setBerryTheme(backup.theme);
       if (backup.buddy) { setBuddyHearts(Math.max(0,Number(backup.buddy.hearts)||0)); setBuddyCheckin(typeof backup.buddy.checkin === "string" ? backup.buddy.checkin : ""); if (["strawberry","cookie","tea"].includes(backup.buddy.snack)) setBuddySnack(backup.buddy.snack); }
       window.alert("Your ClassBerry backup has been restored successfully.");
@@ -190,7 +190,7 @@ export default function App() {
             {!selected ? <Empty onAdd={() => setShowForm(true)} /> : <section className="planner-card"><label>CHOOSE SUBJECT<select value={selected.id} onChange={e => setPlannerId(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="planner-metrics"><div><small>Current attendance</small><b>{fmtPct(pct(selected))}%</b></div><div><small>Attendance target</small><b>{selected.target}%</b></div></div><label>WHAT WOULD YOU LIKE TO TEST?</label><div className="scenario-switch"><button className={scenario==="miss"?"active":""} onClick={()=>setScenario("miss")}>× Miss classes</button><button className={scenario==="attend"?"active":""} onClick={()=>setScenario("attend")}>✓ Attend classes</button></div><label>{scenario==="miss"?"IF YOU MISS...":"IF YOU ATTEND..."}</label><div className="stepper"><button onClick={() => setMissed(n => Math.max(1,n-1))}>−</button><b>{missed} <small>{missed === 1 ? "class" : "classes"}</small></b><button onClick={() => setMissed(n => Math.min(50,n+1))}>＋</button></div>{(() => {const total=selected.total+missed;const present=selected.present+(scenario==="attend"?missed:0);const projected=total?present/total*100:0;const rounded=Number(projected.toFixed(2));const delta=rounded-pct(selected);return <div className="projection"><small>PROJECTED ATTENDANCE</small><strong>{fmtPct(rounded)}%</strong><div className="progress"><i style={{width:Math.min(100,projected)+"%"}} /></div><p className={projected >= selected.target ? "good-text" : "danger-text"}>{projected >= selected.target ? "✓ This keeps you at or above your target." : "! This would put you below your target."}</p><div className="simulation-delta">{delta>0?"↑":"↓"} {Math.abs(delta).toFixed(2)} percentage points {delta>0?"higher":delta<0?"lower":"unchanged"} than now</div><small>This is only a simulation. Your records won't change.</small></div>;})()}</section>}
           </>}
 
-          {["Daily attendance","Timetable","Appearance"].includes(active) && <FeatureHub active={active} subjects={subjects} mark={mark} theme={berryTheme} setTheme={setBerryTheme} />}
+          {["Daily attendance","Timetable","Appearance"].includes(active) && <FeatureHub active={active} subjects={subjects} mark={mark} theme={berryTheme} setTheme={setBerryTheme} exportBackup={exportBackup} importBackup={importBackup} />}
           <footer>Made for calmer semesters <span>with ♥ and a little ✿</span></footer>
         </div>
       </main>
@@ -248,7 +248,7 @@ function SubjectRow({subject:s,mark}) {
   return <div className={"subject-row attendance-" + attendanceTone(pct(s),s.target,s.total>0)}><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{fmtPct(pct(s))}%</b></div><span className={s.total===0?"pill":pct(s)<s.target?"pill danger":"pill good"}>{s.total===0?"Not started":pct(s)<s.target?"At risk":"On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
 }
 
-function FeatureHub({active,subjects,mark,theme,setTheme}) {
+function FeatureHub({active,subjects,mark,theme,setTheme,exportBackup,importBackup}) {
   const [schedule,setSchedule]=useState(()=>{try{return JSON.parse(localStorage.getItem("classberry-timetable")||"[]")}catch{return []}});
   const [day,setDay]=useState("Monday");
   const [scheduleSubject,setScheduleSubject]=useState(subjects[0]?.name||"");
@@ -263,6 +263,7 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
   const todayRecords=subjects.flatMap(s=>(s.attendanceRecords||[]).filter(r=>r.date===today).map(r=>({...r,subject:s.name,subjectId:s.id})));
   const currentDay=weekdays[(new Date().getDay()+6)%7];
   useEffect(()=>{localStorage.setItem("classberry-timetable",JSON.stringify(schedule))},[schedule]);
+  useEffect(()=>{const restore=event=>{if(Array.isArray(event.detail?.timetable))setSchedule(event.detail.timetable)};window.addEventListener("classberry:backup-restored",restore);return()=>window.removeEventListener("classberry:backup-restored",restore)},[]);
   useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
   function addSchedule(e){e.preventDefault();if(!scheduleSubject)return;setSchedule(v=>[...v,{id:Date.now(),day,subject:scheduleSubject,start,end,room}]);setRoom("")}
   async function scanTimetable(e){const file=e.target.files?.[0];if(!file)return;setOcrBusy(true);setOcrMessage("Berry is reading your timetable…");setOcrPreview([]);try{const {createWorker}=await import("tesseract.js");const worker=await createWorker("eng");const {data}=await worker.recognize(file);await worker.terminate();const unique=parseTimetableOCR(data,subjects);setOcrPreview(unique);setOcrMessage(unique.length?"Found "+unique.length+" class slots. Review and edit them below before importing.":"I could read the image, but couldn't confidently match the timetable grid with your saved subjects. Try a clearer, straight-on image or use manual entry.");}catch(error){setOcrMessage("Couldn't read that image. Please try a JPG or PNG with clearer text.");}finally{setOcrBusy(false);e.target.value="";}}
