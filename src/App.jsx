@@ -68,8 +68,10 @@ export default function App() {
 
   function saveHistory() { setUndoStack(stack => [...stack, subjects].slice(-30)); }
   function mark(id,isPresent) {
-    saveHistory();
     const date=new Date().toLocaleDateString("en-CA");
+    const subject=subjects.find(s=>s.id===id);
+    if(subject?.attendanceRecords?.some(r=>r.date===date)){window.alert("Today's attendance is already marked for this subject. You can edit it in the Attendance calendar.");return;}
+    saveHistory();
     setSubjects(list=>list.map(s=>s.id===id?{...s,total:s.total+1,present:s.present+(isPresent?1:0),attendanceRecords:[...(s.attendanceRecords||[]),{id:Date.now()+Math.random(),date,present:isPresent}]}:s));
   }
   function updateRecord(subjectId,recordId,action) {
