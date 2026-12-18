@@ -681,3 +681,75 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 @keyframes berry-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes berry-drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(9deg)}}
 @media(max-width:760px){.app-shell.theme-lavender .berry-cozy-scene{grid-template-columns:1fr;gap:12px;padding:32px 24px 55px;text-align:center}.app-shell.theme-lavender .berry-cozy-copy{margin:auto}.app-shell.theme-lavender .berry-cozy-copy>p{margin-inline:auto}.app-shell.theme-lavender .berry-hello-button{margin-inline:auto}.app-shell.theme-lavender .berry-big-character{width:190px;height:190px}.app-shell.theme-lavender .berry-character-face{width:130px;height:130px;font-size:76px}.app-shell.theme-lavender .berry-scene-caption{right:0;left:0;text-align:center}.app-shell.theme-lavender .berry-float-two{right:12%}.app-shell.theme-lavender .berry-float-four{left:10%}}
+
+
+/* Berry Buddy — soft 3D strawberry plush garden */
+.app-shell.theme-lavender .berry-plush-garden{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:510px;margin:8px 0 20px;padding:42px 6%;
+  overflow:hidden;border:1px solid #f1dfe8;border-radius:32px;
+  background:radial-gradient(ellipse at 72% 73%,#f7dce7 0%,transparent 35%),radial-gradient(ellipse at 18% 12%,#fff 0%,transparent 35%),linear-gradient(145deg,#fff8f8 0%,#fcecf2 48%,#f2edf9 100%);
+  box-shadow:inset 0 2px 0 #ffffffd9,0 18px 45px #b88ba514
+}
+.app-shell.theme-lavender .berry-plush-garden:before{content:"";position:absolute;z-index:-1;inset:auto -8% -110px;height:230px;border-radius:50%;background:linear-gradient(180deg,#e6efdF,#dcebdc);box-shadow:0 -8px 30px #fff8}
+.app-shell.theme-lavender .berry-plush-copy{position:relative;z-index:3;max-width:410px}
+.app-shell.theme-lavender .berry-plush-kicker{color:#c28da5;font-size:10px;font-weight:900;letter-spacing:1.8px}
+.app-shell.theme-lavender .berry-speech-bubble{position:relative;margin:18px 0 12px;padding:23px 24px;border:1px solid #f2e4eb;border-radius:23px;background:linear-gradient(145deg,#fff 0%,#fff9fb 100%);box-shadow:0 12px 28px #b58ba414,inset 0 2px 0 #fff}
+.app-shell.theme-lavender .berry-speech-bubble .speech-tail{position:absolute;right:-9px;bottom:25px;width:18px;height:18px;transform:rotate(45deg);border-right:1px solid #f2e4eb;border-top:1px solid #f2e4eb;background:#fff}
+.app-shell.theme-lavender .berry-speech-bubble h2{margin:0 0 9px;color:#8d657d;font-size:clamp(23px,3vw,32px);letter-spacing:-.8px}
+.app-shell.theme-lavender .berry-speech-bubble p{margin:0;color:#9f8c9b;font-size:13px;line-height:1.85}
+.app-shell.theme-lavender .berry-plush-caption{display:block;margin:13px 0;color:#b38fa6;font-size:11px;font-weight:700}
+.app-shell.theme-lavender .berry-plush-button{display:inline-flex;align-items:center;gap:18px;margin-top:12px;padding:12px 17px;border:1px solid #eecfdd;border-radius:14px;background:linear-gradient(135deg,#f7dce8,#f2e7f5);color:#986d88;font-size:12px;font-weight:800;box-shadow:0 7px 17px #b58ba41c;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.app-shell.theme-lavender .berry-plush-button:hover{transform:translateY(-2px);box-shadow:0 11px 22px #b58ba42b}
+.app-shell.theme-lavender .berry-plush-button span{font-size:17px;color:#d58eae}
+.app-shell.theme-lavender .berry-plush-stage{position:relative;z-index:2;justify-self:center;display:block;width:min(100%,390px);height:390px;border:0;background:transparent;cursor:pointer;animation:plush-float 3.5s ease-in-out infinite}
+.app-shell.theme-lavender .berry-cushion{position:absolute;left:50%;bottom:35px;width:300px;height:100px;transform:translateX(-50%) rotate(-4deg);border-radius:50%;background:linear-gradient(180deg,#fff7fb 0%,#e9cbdc 100%);box-shadow:inset 0 8px 12px #fff,0 17px 24px #9b718b2b}
+.app-shell.theme-lavender .berry-cushion:after{content:"";position:absolute;inset:13px 24px;border:2px dashed #d9b3c9;border-radius:50%;opacity:.7}
+.app-shell.theme-lavender .berry-plush-shadow{position:absolute;left:50%;bottom:62px;width:170px;height:35px;transform:translateX(-50%);border-radius:50%;background:#956b8430;filter:blur(9px)}
+.app-shell.theme-lavender .berry-plush-body{position:absolute;left:50%;top:105px;width:190px;height:210px;transform:translateX(-50%);border-radius:48% 48% 46% 46% / 42% 42% 58% 58%;background:radial-gradient(ellipse at 31% 17%,#ffb9c8 0%,#fa829b 27%,#ed5578 62%,#d94368 100%);box-shadow:inset 12px 10px 18px #fff6,inset -13px -17px 20px #a92e4a45,0 18px 25px #a84b6540;transition:transform .25s}
+.app-shell.theme-lavender .berry-plush-stage:hover .berry-plush-body{transform:translateX(-50%) rotate(-5deg) scale(1.035)}
+.app-shell.theme-lavender .berry-plush-arm{position:absolute;z-index:1;top:220px;width:48px;height:68px;border-radius:50%;background:linear-gradient(145deg,#ff9eb1,#e95778);box-shadow:inset 5px 4px 8px #fff5,0 7px 9px #a84b6528}
+.app-shell.theme-lavender .berry-plush-arm.arm-left{left:calc(50% - 110px);transform:rotate(28deg)}
+.app-shell.theme-lavender .berry-plush-arm.arm-right{right:calc(50% - 110px);transform:rotate(-28deg)}
+.app-shell.theme-lavender .berry-plush-leg{position:absolute;z-index:1;top:292px;width:49px;height:47px;border-radius:48%;background:linear-gradient(145deg,#f98ba3,#d94b6e);box-shadow:inset 5px 4px 8px #fff5,0 6px 8px #a84b6525}
+.app-shell.theme-lavender .berry-plush-leg.leg-left{left:calc(50% - 68px);transform:rotate(18deg)}
+.app-shell.theme-lavender .berry-plush-leg.leg-right{right:calc(50% - 68px);transform:rotate(-18deg)}
+.app-shell.theme-lavender .berry-leaf{position:absolute;top:-18px;left:50%;width:35px;height:67px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#b5d69d,#5d9b6b);box-shadow:inset 4px 4px 7px #fff8,0 4px 7px #557b5540;transform-origin:bottom center}
+.app-shell.theme-lavender .berry-leaf.leaf-a{transform:translateX(-50%) rotate(-54deg)}
+.app-shell.theme-lavender .berry-leaf.leaf-b{transform:translateX(-50%) rotate(-19deg);height:76px}
+.app-shell.theme-lavender .berry-leaf.leaf-c{transform:translateX(-50%) rotate(20deg);height:75px}
+.app-shell.theme-lavender .berry-leaf.leaf-d{transform:translateX(-50%) rotate(53deg)}
+.app-shell.theme-lavender .berry-leaf-stem{position:absolute;z-index:2;top:-20px;left:calc(50% - 3px);width:7px;height:27px;border-radius:9px;background:linear-gradient(90deg,#77a978,#477f5b);transform:rotate(8deg)}
+.app-shell.theme-lavender .berry-seed{position:absolute;z-index:1;width:5px;height:9px;border-radius:50%;background:linear-gradient(145deg,#fff4c9,#f4d78e);box-shadow:0 1px 2px #a53e5533}
+.app-shell.theme-lavender .seed-a{top:65px;left:49px;transform:rotate(-20deg)}.app-shell.theme-lavender .seed-b{top:93px;left:28px;transform:rotate(12deg)}.app-shell.theme-lavender .seed-c{top:125px;left:45px;transform:rotate(-12deg)}.app-shell.theme-lavender .seed-d{top:154px;left:70px;transform:rotate(15deg)}.app-shell.theme-lavender .seed-e{top:62px;right:46px;transform:rotate(18deg)}.app-shell.theme-lavender .seed-f{top:100px;right:27px;transform:rotate(-14deg)}.app-shell.theme-lavender .seed-g{top:139px;right:42px;transform:rotate(16deg)}.app-shell.theme-lavender .seed-h{top:166px;right:82px;transform:rotate(-12deg)}
+.app-shell.theme-lavender .berry-eye{position:absolute;z-index:2;top:104px;width:10px;height:14px;border-radius:50%;background:#563744;box-shadow:inset 2px 2px 2px #fff8}
+.app-shell.theme-lavender .berry-eye.eye-left{left:64px}.app-shell.theme-lavender .berry-eye.eye-right{right:64px}
+.app-shell.theme-lavender .berry-cheek{position:absolute;z-index:2;top:125px;width:24px;height:12px;border-radius:50%;background:#ffb2bd;filter:blur(1px);opacity:.85}
+.app-shell.theme-lavender .berry-cheek.cheek-left{left:39px}.app-shell.theme-lavender .berry-cheek.cheek-right{right:39px}
+.app-shell.theme-lavender .berry-smile{position:absolute;z-index:2;top:126px;left:50%;width:15px;height:9px;border-bottom:2.5px solid #754253;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.app-shell.theme-lavender .berry-plush-label{position:absolute;right:12px;bottom:7px;color:#aa809b;font-size:11px;font-weight:800;letter-spacing:.5px}
+.app-shell.theme-lavender .garden-cloud{position:absolute;width:100px;height:30px;border-radius:50px;background:#fff9;filter:blur(1px)}
+.app-shell.theme-lavender .garden-cloud:before,.app-shell.theme-lavender .garden-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}
+.app-shell.theme-lavender .garden-cloud:before{left:18px;width:40px;height:40px}.app-shell.theme-lavender .garden-cloud:after{right:15px;width:32px;height:32px}
+.app-shell.theme-lavender .cloud-one{top:55px;right:10%}.app-shell.theme-lavender .cloud-two{top:125px;left:44%;transform:scale(.65)}
+.app-shell.theme-lavender .garden-flower,.app-shell.theme-lavender .garden-ground-flower,.app-shell.theme-lavender .garden-sparkle,.app-shell.theme-lavender .garden-heart{position:absolute;color:#d59bb8;pointer-events:none}
+.app-shell.theme-lavender .flower-one{top:14%;left:48%;font-size:27px}.app-shell.theme-lavender .flower-two{top:72%;right:8%;font-size:22px;color:#a9c5a4}
+.app-shell.theme-lavender .sparkle-one{top:23%;right:8%;font-size:27px}.app-shell.theme-lavender .sparkle-two{top:58%;left:45%;font-size:21px}
+.app-shell.theme-lavender .garden-heart{top:43%;right:8%;font-size:28px}.app-shell.theme-lavender .garden-ground-flower{bottom:45px;font-size:25px;color:#91b796}.app-shell.theme-lavender .ground-one{left:8%}.app-shell.theme-lavender .ground-two{right:17%}
+.app-shell.theme-lavender .berry-gentle-reminder{display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:17px 21px;border:1px solid #f0e7f1;border-radius:18px;background:linear-gradient(110deg,#fffdfd,#fff6fa);box-shadow:0 7px 20px #88799c08}
+.app-shell.theme-lavender .berry-gentle-reminder>span{color:#d49ab9;font-size:23px}.app-shell.theme-lavender .berry-gentle-reminder p{margin:0;color:#a397ad;font-size:12px;line-height:1.8}.app-shell.theme-lavender .berry-gentle-reminder b{color:#88718b}
+@keyframes plush-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@media(max-width:760px){
+ .app-shell.theme-lavender .berry-plush-garden{grid-template-columns:1fr;gap:0;padding:30px 20px 25px;text-align:center}
+ .app-shell.theme-lavender .berry-plush-copy{margin:auto;max-width:100%}
+ .app-shell.theme-lavender .berry-speech-bubble{padding:18px}
+ .app-shell.theme-lavender .berry-speech-bubble .speech-tail{display:none}
+ .app-shell.theme-lavender .berry-plush-stage{width:320px;max-width:100%;height:350px;margin:0 auto}
+ .app-shell.theme-lavender .berry-plush-body{top:92px;transform:translateX(-50%) scale(.88)}
+ .app-shell.theme-lavender .berry-plush-stage:hover .berry-plush-body{transform:translateX(-50%) scale(.91) rotate(-5deg)}
+ .app-shell.theme-lavender .berry-plush-arm{top:205px}.app-shell.theme-lavender .berry-plush-leg{top:278px}
+ .app-shell.theme-lavender .berry-cushion{width:260px;bottom:27px}
+ .app-shell.theme-lavender .berry-plush-shadow{bottom:55px}
+ .app-shell.theme-lavender .cloud-two,.app-shell.theme-lavender .flower-one{display:none}
+ .app-shell.theme-lavender .berry-gentle-reminder{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.app-shell.theme-lavender .berry-plush-stage{animation:none}}
