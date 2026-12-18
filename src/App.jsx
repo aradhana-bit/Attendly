@@ -34,6 +34,7 @@ export default function App() {
   const [buddyMessage, setBuddyMessage] = useState("Hiii bestie! I'm Berry. Let's make this semester bloom together!");
   const [buddyHugs, setBuddyHugs] = useState(0);
   const [buddySnack, setBuddySnack] = useState(() => localStorage.getItem("classberry-buddy-snack") || "strawberry");
+  const [berryTheme,setBerryTheme]=useState(()=>localStorage.getItem("classberry-theme")||"pink");
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(subjects));
@@ -95,13 +96,13 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={"app-shell theme-"+berryTheme}>
       <aside className="sidebar">
         <a className="brand" href="#" onClick={() => setActive("Overview")}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 11C11 11 7 17 9 25c2 8 8 12 11 12s9-4 11-12c2-8-2-14-11-14Z" fill="#f28eaa"/><path d="M20 12c-1-5-5-7-9-6 1 4 4 7 9 7 1-5 5-7 9-6-1 4-4 7-9 7Z" fill="#86b99a"/><g fill="#fff4c9"><ellipse cx="15" cy="20" rx="1.2" ry="2"/><ellipse cx="24" cy="19" rx="1.2" ry="2"/><ellipse cx="19" cy="27" rx="1.2" ry="2"/><ellipse cx="26" cy="27" rx="1.2" ry="2"/><ellipse cx="13" cy="27" rx="1.2" ry="2"/></g></svg></span> ClassBerry<span className="brand-dot">.</span></a>
         <p className="side-caption">YOUR WORKSPACE</p>
-        {["Overview", "Subjects", "Attendance calendar", "Smart advisor", "Berry Buddy", "Skip planner"].map((item, i) => (
+        {["Overview", "Subjects", "Daily attendance", "Timetable", "Attendance calendar", "Smart advisor", "Berry Buddy", "Skip planner", "Exam checker", "Reports", "Attendance garden", "Settings & backup"].map((item, i) => (
           <button key={item} className={active === item ? "nav-link selected" : "nav-link"} onClick={() => setActive(item)}>
-            <span>{["⌂", "▦", "▤", "✧", "🍓", "◷"][i]}</span>{item}
+            <span>{["⌂", "▦", "☀", "▦", "▤", "✧", "🍓", "◷", "🎓", "▥", "🌷", "⚙"][i]}</span>{item}
             {item === "Smart advisor" && riskCount > 0 && <b>{riskCount}</b>}
           </button>
         ))}
@@ -157,6 +158,7 @@ export default function App() {
             {!selected ? <Empty onAdd={() => setShowForm(true)} /> : <section className="planner-card"><label>CHOOSE SUBJECT<select value={selected.id} onChange={e => setPlannerId(e.target.value)}>{subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label><div className="planner-metrics"><div><small>Current attendance</small><b>{fmtPct(pct(selected))}%</b></div><div><small>Attendance target</small><b>{selected.target}%</b></div></div><label>WHAT WOULD YOU LIKE TO TEST?</label><div className="scenario-switch"><button className={scenario==="miss"?"active":""} onClick={()=>setScenario("miss")}>× Miss classes</button><button className={scenario==="attend"?"active":""} onClick={()=>setScenario("attend")}>✓ Attend classes</button></div><label>{scenario==="miss"?"IF YOU MISS...":"IF YOU ATTEND..."}</label><div className="stepper"><button onClick={() => setMissed(n => Math.max(1,n-1))}>−</button><b>{missed} <small>{missed === 1 ? "class" : "classes"}</small></b><button onClick={() => setMissed(n => Math.min(50,n+1))}>＋</button></div>{(() => {const total=selected.total+missed;const present=selected.present+(scenario==="attend"?missed:0);const projected=total?present/total*100:0;const rounded=Number(projected.toFixed(2));const delta=rounded-pct(selected);return <div className="projection"><small>PROJECTED ATTENDANCE</small><strong>{fmtPct(rounded)}%</strong><div className="progress"><i style={{width:Math.min(100,projected)+"%"}} /></div><p className={projected >= selected.target ? "good-text" : "danger-text"}>{projected >= selected.target ? "✓ This keeps you at or above your target." : "! This would put you below your target."}</p><div className="simulation-delta">{delta>0?"↑":"↓"} {Math.abs(delta).toFixed(2)} percentage points {delta>0?"higher":delta<0?"lower":"unchanged"} than now</div><small>This is only a simulation. Your records won't change.</small></div>;})()}</section>}
           </>}
 
+          {["Daily attendance","Timetable","Exam checker","Reports","Attendance garden","Settings & backup"].includes(active) && <FeatureHub active={active} subjects={subjects} mark={mark} theme={berryTheme} setTheme={setBerryTheme} />}
           <footer>Made for calmer semesters <span>with ♥ and a little ✿</span></footer>
         </div>
       </main>
@@ -208,4 +210,64 @@ function Empty({onAdd}) {
 
 function SubjectRow({subject:s,mark}) {
   return <div className={"subject-row attendance-" + attendanceTone(pct(s),s.target,s.total>0)}><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{fmtPct(pct(s))}%</b></div><span className={pct(s)<s.target ? "pill danger" : "pill good"}>{pct(s)<s.target ? "At risk" : "On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
+}
+
+function FeatureHub({active,subjects,mark,theme,setTheme}) {
+  const [schedule,setSchedule]=useState(()=>{try{return JSON.parse(localStorage.getItem("classberry-timetable")||"[]")}catch{return []}});
+  const [day,setDay]=useState("Monday");
+  const [scheduleSubject,setScheduleSubject]=useState(subjects[0]?.name||"");
+  const [start,setStart]=useState("09:00");
+  const [end,setEnd]=useState("10:00");
+  const [room,setRoom]=useState("");
+  const [examTarget,setExamTarget]=useState(()=>Number(localStorage.getItem("classberry-exam-target")||75));
+  const [reportMonth,setReportMonth]=useState(new Date().toISOString().slice(0,7));
+  const [notification,setNotification]=useState("");
+  const today=new Date().toLocaleDateString("en-CA");
+  const weekdays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  const allRecords=subjects.flatMap(s=>(s.attendanceRecords||[]).map(r=>({...r,subject:s.name,subjectId:s.id})));
+  const todayRecords=allRecords.filter(r=>r.date===today);
+  const monthRecords=allRecords.filter(r=>r.date?.startsWith(reportMonth));
+  const attended=monthRecords.filter(r=>r.present).length;
+  const total=monthRecords.length;
+  const currentDay=weekdays[(new Date().getDay()+6)%7];
+  const streak=(()=>{let count=0;const dates=[...new Set(allRecords.filter(r=>r.present).map(r=>r.date))].sort().reverse();let cursor=new Date();cursor.setHours(0,0,0,0);for(const date of dates){const expected=cursor.toLocaleDateString("en-CA");if(date===expected){count++;cursor.setDate(cursor.getDate()-1)}else if(count===0){cursor.setDate(cursor.getDate()-1);if(date===cursor.toLocaleDateString("en-CA")){count++;cursor.setDate(cursor.getDate()-1)}else break}else break;}return count;})();
+  useEffect(()=>{localStorage.setItem("classberry-timetable",JSON.stringify(schedule))},[schedule]);
+  useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
+  useEffect(()=>{localStorage.setItem("classberry-exam-target",String(examTarget))},[examTarget]);
+  function addSchedule(e){e.preventDefault();if(!scheduleSubject)return;setSchedule(v=>[...v,{id:Date.now(),day,subject:scheduleSubject,start,end,room}]);setRoom("")}
+  function exportBackup(){const data={subjects, timetable:schedule, theme, examTarget, exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="classberry-backup.json";link.click();URL.revokeObjectURL(url)}
+  function importBackup(e){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.subjects))throw new Error("Invalid backup");if(!window.confirm("Restore this backup? Current attendance data will be replaced."))return;localStorage.setItem("attendly-clean-start",JSON.stringify(data.subjects));if(Array.isArray(data.timetable))localStorage.setItem("classberry-timetable",JSON.stringify(data.timetable));if(data.theme)localStorage.setItem("classberry-theme",data.theme);window.location.reload()}catch{window.alert("This backup file is invalid.")}};reader.readAsText(file);e.target.value=""}
+  function downloadCsv(){const rows=[["Date","Subject","Status"],...monthRecords.map(r=>[r.date,r.subject,r.present?"Present":"Absent"])];const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="classberry-attendance-"+reportMonth+".csv";link.click();URL.revokeObjectURL(url)}
+  const heading={ "Daily attendance":["YOUR DAY, ONE CLASS AT A TIME","Today's attendance"],"Timetable":["YOUR WEEK AT A GLANCE","Class timetable"],"Exam checker":["NO EXAM-DAY SURPRISES","Exam eligibility"],"Reports":["YOUR SEMESTER IN NUMBERS","Attendance reports"],"Attendance garden":["EVERY CLASS HELPS YOU BLOOM","Your attendance garden"],"Settings & backup":["MAKE CLASSBERRY YOURS","Settings & backup"]}[active];
+  return <section className="feature-hub">
+    <div className="welcome"><div><span className="eyebrow">{heading[0]}</span><h1>{heading[1].split(" ")[0]} <em>{heading[1].split(" ").slice(1).join(" ")}</em></h1><p>Everything stays saved in this browser on this device.</p></div></div>
+    {active==="Daily attendance"&&<>
+      <div className="feature-summary"><b>{new Date().toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"})}</b><span>{todayRecords.length} of {subjects.length} subjects marked today</span></div>
+      {subjects.length===0?<Empty onAdd={()=>window.alert("Add a subject from the Subjects tab first.")}/>:<div className="subject-grid">{subjects.map(s=>{const record=(s.attendanceRecords||[]).find(r=>r.date===today);return <article className="subject-card" key={s.id}><div className="card-top"><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><span className={record?(record.present?"pill good":"pill danger"):"pill"}>{record?(record.present?"Present":"Absent"):"Not marked"}</span></div><h3>{s.name}</h3><div className="card-number">{fmtPct(pct(s))}%</div><p className="skip-note">{record?"Today's attendance is saved.":"Mark today's class below."}</p><div className="card-actions"><button disabled={!!record} onClick={()=>mark(s.id,true)}>✓ Present</button><button disabled={!!record} onClick={()=>mark(s.id,false)}>× Absent</button></div></article>})}</div>}
+      <div className="info-box">Already marked a class? Use Attendance calendar to correct it. Duplicate marking for the same subject on the same day is blocked.</div>
+    </>}
+    {active==="Timetable"&&<>
+      <form className="planner-card timetable-form" onSubmit={addSchedule}><label>DAY<select value={day} onChange={e=>setDay(e.target.value)}>{weekdays.map(d=><option key={d}>{d}</option>)}</select></label><label>SUBJECT<select value={scheduleSubject} onChange={e=>setScheduleSubject(e.target.value)}>{subjects.map(s=><option key={s.id} value={s.name}>{s.name}</option>)}</select></label><div className="timetable-inputs"><label>START<input type="time" value={start} onChange={e=>setStart(e.target.value)}/></label><label>END<input type="time" value={end} onChange={e=>setEnd(e.target.value)}/></label><label>ROOM (OPTIONAL)<input value={room} onChange={e=>setRoom(e.target.value)} placeholder="e.g. Lab 2"/></label></div><button className="primary-button" disabled={!subjects.length}>＋ Add to timetable</button></form>
+      {weekdays.map(d=><section className="report-panel" key={d}><div className="section-heading"><div><h2>{d}{d===currentDay?" · Today":""}</h2><p>Your scheduled classes</p></div></div>{schedule.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start)).length?<div className="schedule-list">{schedule.filter(s=>s.day===d).sort((a,b)=>a.start.localeCompare(b.start)).map(s=><article className="schedule-row" key={s.id}><div><b>{s.subject}</b><small>{s.start} – {s.end}{s.room?" · "+s.room:""}</small></div><button className="delete-button" onClick={()=>setSchedule(v=>v.filter(x=>x.id!==s.id))}>Remove</button></article>)}</div>:<p className="calendar-empty">No classes added for this day yet.</p>}</section>)}
+    </>}
+    {active==="Exam checker"&&<>
+      <div className="planner-card"><label>REQUIRED ATTENDANCE FOR EXAM ELIGIBILITY (%)<input type="number" min="1" max="100" value={examTarget} onChange={e=>setExamTarget(Math.min(100,Math.max(1,Number(e.target.value)||1)))}/></label><p className="calendar-footnote">Set the minimum required by your university. This is a planning estimate, not an official eligibility decision.</p></div>
+      <div className="subject-grid">{subjects.map(s=>{const required=Math.max(s.target,examTarget);const needed=required===100?(s.present===s.total?0:null):Math.max(0,Math.ceil((required*s.total/100-s.present)/(1-required/100)-1e-9));const ok=pct(s)>=examTarget;return <article className="subject-card" key={s.id}><div className="card-top"><span className="subject-symbol">🎓</span><span className={ok?"pill good":"pill danger"}>{ok?"Currently eligible":"Below requirement"}</span></div><h3>{s.name}</h3><div className="card-number">{fmtPct(pct(s))}%</div><p className="skip-note">Exam minimum: {examTarget}%</p><p className="advisor-note">{ok?"You currently meet the configured attendance minimum.":needed===null?"A 100% requirement cannot be recovered after an absence.":"Attend "+needed+" consecutive classes to reach "+required+"%."}</p></article>})}</div>
+    </>}
+    {active==="Reports"&&<>
+      <div className="planner-card"><label>REPORT MONTH<input type="month" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}/></label><div className="buddy-stats"><article className="buddy-stat"><small>Classes logged</small><b>{total}</b></article><article className="buddy-stat"><small>Attended</small><b>{attended}</b></article><article className="buddy-stat"><small>Missed</small><b>{total-attended}</b></article></div><div className="report-actions"><strong>{total?(attended/total*100).toFixed(2):"0.00"}% monthly attendance</strong><button className="primary-button" onClick={downloadCsv} disabled={!total}>Download CSV</button><button className="secondary-button" onClick={()=>window.print()}>Print / Save PDF</button></div></div>
+      <div className="report-panel"><h2>Subject breakdown</h2>{subjects.map(s=>{const records=(s.attendanceRecords||[]).filter(r=>r.date?.startsWith(reportMonth));const yes=records.filter(r=>r.present).length;return <div className="schedule-row" key={s.id}><div><b>{s.name}</b><small>{yes} present · {records.length-yes} absent</small></div><strong>{records.length?(yes/records.length*100).toFixed(2):"0.00"}%</strong></div>})}</div>
+      <p className="calendar-footnote">Reports include date-wise records only. Legacy totals from before calendar tracking are preserved but cannot be placed into a month.</p>
+    </>}
+    {active==="Attendance garden"&&<>
+      <div className="garden-hero"><div className="garden-art">🌷🌼🌸🌱</div><div><span className="eyebrow">YOUR LITTLE PROGRESS PATCH</span><h2>{subjects.reduce((n,s)=>n+s.present,0)>=50?"A whole little meadow!":subjects.reduce((n,s)=>n+s.present,0)>=20?"Your garden is blooming!":subjects.reduce((n,s)=>n+s.present,0)>=5?"Your first flowers are growing!":"A tiny seed is waiting."}</h2><p>Every attended class helps your garden grow. Keep showing up, one lecture at a time.</p></div></div>
+      <div className="garden-grid">{[{n:"First sprout",e:"🌱",v:1},{n:"Little daisy",e:"🌼",v:5},{n:"Pink tulip",e:"🌷",v:10},{n:"Flower patch",e:"🌸",v:20},{n:"Berry meadow",e:"🪻",v:50}].map(x=>{const count=subjects.reduce((n,s)=>n+s.present,0);return <article className={count>=x.v?"garden-item grown":"garden-item"} key={x.n}><span>{count>=x.v?x.e:"🔒"}</span><b>{x.n}</b><small>{x.v} attended classes</small></article>})}</div>
+      <div className="report-panel"><h2>Attendance streak</h2><strong className="streak-number">🔥 {streak} day{streak===1?"":"s"}</strong><p className="calendar-footnote">Consecutive calendar days with at least one present mark. Your streak grows when you record attendance each day.</p></div>
+    </>}
+    {active==="Settings & backup"&&<>
+      <div className="report-panel"><h2>Pick your palette</h2><p className="calendar-footnote">Your ClassBerry theme is saved on this device.</p><div className="theme-options">{[{id:"pink",name:"Strawberry milk",color:"#e7a9c2"},{id:"lavender",name:"Lavender cloud",color:"#b5a2d8"},{id:"peach",name:"Peach cream",color:"#e6a36f"},{id:"mint",name:"Mint macaron",color:"#83b99a"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><b>{t.name}</b></button>)}</div></div>
+      <div className="report-panel"><h2>Backup & restore</h2><p className="calendar-footnote">Download a copy of your subjects, attendance history, timetable and preferences. Keep the file somewhere safe.</p><div className="report-actions"><button className="primary-button" onClick={exportBackup}>↓ Download backup</button><label className="secondary-button file-import">↑ Restore backup<input type="file" accept="application/json,.json" onChange={importBackup}/></label></div></div>
+      <div className="report-panel"><h2>Attendance reminders</h2><p className="calendar-footnote">Allow browser notifications for a gentle reminder to mark attendance. Your browser may ask for permission.</p><button className="primary-button" onClick={async()=>{if(!("Notification"in window)){setNotification("Notifications aren't supported in this browser.");return;}const permission=await Notification.requestPermission();setNotification(permission==="granted"?"Notifications enabled for this browser.":"Permission wasn't granted. You can change it in browser settings.");if(permission==="granted")new Notification("ClassBerry says hi! 🍓",{body:"Remember to update today's attendance when you're ready."});}}>{notification==="Notifications enabled for this browser."?"✓ Notifications enabled":"Enable browser notifications"}</button>{notification&&<p className="calendar-footnote">{notification}</p>}</div>
+    </>}
+  </section>;
 }
