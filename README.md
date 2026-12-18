@@ -1,4 +1,4 @@
-# 🍓 ClassBerry
+<h1 align="center">🍓 ClassBerry</h1>
 
 <p align="center">
   <strong>A little more clarity, a lot less attendance anxiety.</strong><br />
