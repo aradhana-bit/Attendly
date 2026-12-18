@@ -652,3 +652,32 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
  .app-shell.theme-lavender .berry-overview-grid{grid-template-columns:1fr}
  .app-shell.theme-lavender .berry-reflection-content{grid-template-columns:1fr;gap:15px}
 }
+
+/* Berry Buddy — Berry's Cozy Corner */
+.app-shell.theme-lavender .berry-cozy-scene{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:390px;margin:10px 0 20px;padding:48px 7%;overflow:hidden;border:1px solid #f0e4ef;border-radius:30px;background:radial-gradient(circle at 78% 48%,#f8e7f1 0,#f8eefa 25%,transparent 48%),linear-gradient(125deg,#fff8fb 0%,#f7f3ff 55%,#f4f9f1 100%);box-shadow:0 18px 45px #aa91b112}
+.app-shell.theme-lavender .berry-cozy-copy{position:relative;z-index:2;max-width:440px}
+.app-shell.theme-lavender .berry-cozy-copy h2{margin:13px 0 10px;color:#75647f;font-size:clamp(29px,3.5vw,43px);letter-spacing:-1.5px}
+.app-shell.theme-lavender .berry-cozy-copy>p{max-width:390px;color:#9d91a8;font-size:14px;line-height:1.85}
+.app-shell.theme-lavender .berry-mood-tag{display:inline-flex;margin-top:8px;padding:8px 12px;border:1px solid #f0e3ef;border-radius:30px;background:#fffafc;color:#b38eae;font-size:11px;font-weight:700}
+.app-shell.theme-lavender .berry-hello-button{display:flex;align-items:center;gap:15px;margin-top:24px;padding:12px 17px;border:1px solid #eaddec;border-radius:14px;background:linear-gradient(110deg,#f9e9f2,#eeeaff);color:#90799f;font-size:12px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.app-shell.theme-lavender .berry-hello-button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #bca5c52b}
+.app-shell.theme-lavender .berry-hello-button span{font-size:17px;color:#d49ab9}
+.app-shell.theme-lavender .berry-big-character{position:relative;display:grid;place-items:center;width:230px;height:230px;justify-self:center;border:0;background:transparent;cursor:pointer;animation:berry-bob 3.2s ease-in-out infinite}
+.app-shell.theme-lavender .berry-character-halo{position:absolute;inset:15px;border:1px dashed #e4cfe4;border-radius:50%;background:radial-gradient(circle,#fff9fc 0,#f7e9f4 68%,#f1eefa 100%);box-shadow:0 0 0 15px #fff8fc88,0 20px 50px #bda6c51c}
+.app-shell.theme-lavender .berry-character-face{position:relative;z-index:1;display:grid;place-items:center;width:155px;height:155px;border:7px solid #fff9fc;border-radius:48% 52% 48% 52%;background:linear-gradient(145deg,#fff 0%,#fff0f6 100%);box-shadow:0 15px 30px #b89dbb26;font-size:92px;transition:transform .25s}
+.app-shell.theme-lavender .berry-big-character:hover .berry-character-face{transform:rotate(-8deg) scale(1.06)}
+.app-shell.theme-lavender .berry-character-leaf{position:absolute;z-index:2;top:23px;right:36px;color:#a9c5a4;font-size:27px;transform:rotate(18deg)}
+.app-shell.theme-lavender .berry-float{position:absolute;z-index:1;color:#d6a9c8;animation:berry-drift 4s ease-in-out infinite}
+.app-shell.theme-lavender .berry-float-one{top:17%;right:16%;font-size:30px}
+.app-shell.theme-lavender .berry-float-two{top:23%;right:43%;font-size:20px;animation-delay:-1s}
+.app-shell.theme-lavender .berry-float-three{bottom:18%;right:13%;font-size:25px;animation-delay:-2s}
+.app-shell.theme-lavender .berry-float-four{bottom:23%;left:48%;font-size:24px;animation-delay:-.7s}
+.app-shell.theme-lavender .berry-scene-caption{position:absolute;right:8%;bottom:22px;color:#b6a7bb;font-size:10px;letter-spacing:1px}
+.app-shell.theme-lavender .berry-little-note{display:flex;align-items:center;gap:15px;margin:0 0 8px;padding:17px 21px;border:1px solid #f0e7f1;border-radius:18px;background:#fffdfd}
+.app-shell.theme-lavender .berry-little-note>span:first-child{color:#d49ab9;font-size:24px}
+.app-shell.theme-lavender .berry-little-note p{margin:0;color:#a397ad;font-size:12px;line-height:1.8}
+.app-shell.theme-lavender .berry-little-note p b{color:#81718d}
+.app-shell.theme-lavender .berry-note-flower{margin-left:auto;color:#c6b1d4;font-size:24px}
+@keyframes berry-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes berry-drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(9deg)}}
+@media(max-width:760px){.app-shell.theme-lavender .berry-cozy-scene{grid-template-columns:1fr;gap:12px;padding:32px 24px 55px;text-align:center}.app-shell.theme-lavender .berry-cozy-copy{margin:auto}.app-shell.theme-lavender .berry-cozy-copy>p{margin-inline:auto}.app-shell.theme-lavender .berry-hello-button{margin-inline:auto}.app-shell.theme-lavender .berry-big-character{width:190px;height:190px}.app-shell.theme-lavender .berry-character-face{width:130px;height:130px;font-size:76px}.app-shell.theme-lavender .berry-scene-caption{right:0;left:0;text-align:center}.app-shell.theme-lavender .berry-float-two{right:12%}.app-shell.theme-lavender .berry-float-four{left:10%}}
