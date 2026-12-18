@@ -46,7 +46,7 @@ export default function App() {
     total: a.total + s.total
   }), { present: 0, total: 0 }), [subjects]);
   const overall = totals.total ? (totals.present / totals.total * 100) : 0;
-  const riskCount = subjects.filter(s => pct(s) < s.target).length;
+  const riskCount = subjects.filter(s => s.total > 0 && pct(s) < s.target).length;
   const selected = subjects.find(s => String(s.id) === String(plannerId)) || subjects[0];
 
   function addSubject(e) {
@@ -90,9 +90,44 @@ export default function App() {
   }
 
   function remove(id) {
-    if (window.confirm("Delete this subject and its attendance history?")) {
+    if (window.confirm("Delete this subject and its attendance history? You can undo this action.")) {
+      saveHistory();
+      const removed = subjects.find(s => s.id === id);
       setSubjects(list => list.filter(s => s.id !== id));
+      if (removed) {
+        try { const schedule = JSON.parse(localStorage.getItem("classberry-timetable") || "[]"); localStorage.setItem("classberry-timetable", JSON.stringify(schedule.filter(item => item.subject !== removed.name))); } catch {}
+      }
     }
+  }
+
+  function exportBackup() {
+    try {
+      const backup = { app: "ClassBerry", version: 1, exportedAt: new Date().toISOString(), subjects, timetable: JSON.parse(localStorage.getItem("classberry-timetable") || "[]"), theme: berryTheme, buddy: { hearts: buddyHearts, checkin: buddyCheckin, snack: buddySnack } };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = "classberry-backup-" + new Date().toISOString().slice(0,10) + ".json";
+      document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    } catch { window.alert("ClassBerry couldn't create your backup. Check that browser storage is available and try again."); }
+  }
+
+  async function importBackup(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const backup = JSON.parse(await file.text());
+      if (backup.app !== "ClassBerry" || !Array.isArray(backup.subjects)) throw new Error("This isn't a valid ClassBerry backup.");
+      const valid = backup.subjects.every(item => item && typeof item.name === "string" && item.name.trim() && Number.isFinite(Number(item.present)) && Number.isFinite(Number(item.total)) && Number(item.present) >= 0 && Number(item.total) >= Number(item.present) && Number(item.target) >= 1 && Number(item.target) <= 100);
+      if (!valid) throw new Error("The backup contains invalid subject or attendance data.");
+      if (!window.confirm("Restore this backup? Your current subjects and attendance will be replaced.")) return;
+      saveHistory();
+      setSubjects(backup.subjects.map((item,index) => ({ ...item, id: item.id ?? Date.now()+index, present: Number(item.present), total: Number(item.total), target: Number(item.target), attendanceRecords: Array.isArray(item.attendanceRecords) ? item.attendanceRecords : [] })));
+      if (Array.isArray(backup.timetable)) localStorage.setItem("classberry-timetable", JSON.stringify(backup.timetable));
+      if (backup.theme === "pink" || backup.theme === "lavender") setBerryTheme(backup.theme);
+      if (backup.buddy) { setBuddyHearts(Math.max(0,Number(backup.buddy.hearts)||0)); setBuddyCheckin(typeof backup.buddy.checkin === "string" ? backup.buddy.checkin : ""); if (["strawberry","cookie","tea"].includes(backup.buddy.snack)) setBuddySnack(backup.buddy.snack); }
+      window.alert("Your ClassBerry backup has been restored successfully.");
+    } catch (error) { window.alert(error.message || "Couldn't read this backup file."); }
+    finally { event.target.value = ""; }
   }
 
   return (
@@ -146,7 +181,7 @@ export default function App() {
             <div className="info-box"><b>How safe skips work</b><p>This is the maximum number of additional classes you could miss and still meet your target, assuming you attend every other upcoming class. It is a calculation, not a recommendation to skip.</p></div>
             {subjects.length === 0 ? <Empty onAdd={() => setShowForm(true)} /> : <div className="subject-grid">{subjects.map(s => {
               const needed = recovery(s);
-              return <article className={"subject-card attendance-" + attendanceTone(pct(s),s.target,s.total>0)} key={s.id}><div className="card-top"><span className="eyebrow">{s.target}% TARGET</span><span className={pct(s) < s.target ? "pill danger" : "pill good"}>{pct(s) < s.target ? "Needs attention" : "On track"}</span></div><h3>{s.name}</h3><div className="advisor-metrics"><div><small>Current</small><b>{fmtPct(pct(s))}%</b></div><div><small>Safe skips</small><b>{skips(s)}</b></div></div><p className="advisor-note">{s.total === 0 ? "Record your first class to start your attendance plan." : pct(s) < s.target ? (needed === null ? "At a 100% target, missed classes cannot be recovered." : "Attend the next " + needed + " consecutive classes to reach your target.") : "You can miss " + skips(s) + " more classes and stay at or above your target if you attend all other classes."}</p></article>;
+              return <article className={"subject-card attendance-" + attendanceTone(pct(s),s.target,s.total>0)} key={s.id}><div className="card-top"><span className="eyebrow">{s.target}% TARGET</span><span className={s.total===0?"pill":pct(s)<s.target?"pill danger":"pill good"}>{s.total===0?"Not started":pct(s)<s.target?"Needs attention":"On track"}</span></div><h3>{s.name}</h3><div className="advisor-metrics"><div><small>Current</small><b>{fmtPct(pct(s))}%</b></div><div><small>Safe skips</small><b>{skips(s)}</b></div></div><p className="advisor-note">{s.total === 0 ? "Record your first class to start your attendance plan." : pct(s) < s.target ? (needed === null ? "At a 100% target, missed classes cannot be recovered." : "Attend the next " + needed + " consecutive classes to reach your target.") : "You can miss " + skips(s) + " more classes and stay at or above your target if you attend all other classes."}</p></article>;
             })}</div>}
             {subjects.length > 0 && <section className="forecast-panel"><div className="forecast-heading"><div><span className="eyebrow">✧ LOOKING AHEAD</span><h2>Semester-end forecast</h2><p>Estimate your attendance if you attend your upcoming classes.</p></div><label>UPCOMING CLASSES<input type="number" min="0" max="200" value={forecastClasses} onChange={e=>setForecastClasses(Math.min(200,Math.max(0,Number(e.target.value)||0)))} /></label></div><div className="forecast-grid">{subjects.map(s=>{const projected=s.total+forecastClasses?(s.present+forecastClasses)/(s.total+forecastClasses)*100:0;const rounded=Number(projected.toFixed(2));const needed=recovery(s);return <article className={"forecast-card attendance-" + attendanceTone(projected,s.target,s.total+forecastClasses>0)} key={s.id}><div><b>{s.name}</b><span className={projected>=s.target?"pill good":"pill danger"}>{projected>=s.target?"On track":"Below target"}</span></div><strong>{fmtPct(rounded)}<small>%</small></strong><div className="progress"><i style={{width:Math.min(100,projected)+"%"}} /></div><p>Projected after {forecastClasses} attended {forecastClasses===1?"class":"classes"} · Target {s.target}%</p><small>{projected>=s.target?"This pace keeps you at your target.":needed===null?"A 100% target requires perfect attendance.":"You need "+needed+" consecutive attended classes from your current record to reach target."}</small></article>;})}</div><p className="forecast-disclaimer">Forecast assumes every upcoming class is attended. Change the number to test a different horizon; your attendance records are not changed.</p></section>}
           </>}
@@ -213,7 +248,7 @@ function Empty({onAdd}) {
 }
 
 function SubjectRow({subject:s,mark}) {
-  return <div className={"subject-row attendance-" + attendanceTone(pct(s),s.target,s.total>0)}><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{fmtPct(pct(s))}%</b></div><span className={pct(s)<s.target ? "pill danger" : "pill good"}>{pct(s)<s.target ? "At risk" : "On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
+  return <div className={"subject-row attendance-" + attendanceTone(pct(s),s.target,s.total>0)}><span className="subject-symbol">{s.name.slice(0,2).toUpperCase()}</span><div className="row-title"><b>{s.name}</b><small>Target {s.target}% · {s.present} of {s.total} attended</small></div><div className="row-progress"><div className="progress"><i style={{width:pct(s)+"%"}} /></div><b>{fmtPct(pct(s))}%</b></div><span className={s.total===0?"pill":pct(s)<s.target?"pill danger":"pill good"}>{s.total===0?"Not started":pct(s)<s.target?"At risk":"On track"}</span><div className="row-actions"><button onClick={() => mark(s.id,true)}>✓</button><button onClick={() => mark(s.id,false)}>×</button></div></div>;
 }
 
 function FeatureHub({active,subjects,mark,theme,setTheme}) {
@@ -249,6 +284,7 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
     </>}
     {active==="Appearance"&&<>
       <div className="report-panel"><h2>Choose your ClassBerry colour story</h2><p className="calendar-footnote">Fresh colours, softer contrast and a little more personality.</p><div className="theme-options theme-options-two">{[{id:"pink",name:"Peach Fizz",color:"#ee9b78",second:"#ffe1bd"},{id:"lavender",name:"Blueberry Cream",color:"#758cc9",second:"#dce6ff"}].map(t=><button className={theme===t.id?"theme-choice active":"theme-choice"} key={t.id} onClick={()=>setTheme(t.id)}><i style={{background:t.color}}/><i style={{background:t.second}}/><b>{t.name}</b>{theme===t.id&&<small>Selected ✓</small>}</button>)}</div></div>
+      <section className="report-panel backup-panel"><div><span className="eyebrow">YOUR DATA, YOURS TO KEEP</span><h2>Attendance backup</h2><p className="calendar-footnote">Save your subjects, attendance history, timetable, theme and Berry progress in one file. Keep a copy somewhere safe.</p></div><div className="backup-actions"><button className="primary-button" onClick={exportBackup}>↓ Download backup</button><label className="secondary-button file-import">↑ Restore backup<input type="file" accept="application/json,.json" onChange={importBackup}/></label></div></section>
       <div className="appearance-preview"><div className="appearance-preview-copy"><small>YOUR SELECTED ATMOSPHERE</small><b>{theme==="pink"?"Peach Fizz daydream":"Blueberry Cream skies"}</b><span>{theme==="pink"?"Apricot, soft coral and creamy vanilla.":"Powder blue, blueberry and a hint of cloud white."}</span></div><div className={"palette-art palette-art-"+theme}><i/><i/><i/><i/><span/></div></div>
     </>}
   </section>;
