@@ -525,3 +525,50 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .app-shell.theme-lavender .page{max-width:1320px}
 .app-shell.theme-lavender button:focus-visible,.app-shell.theme-lavender input:focus-visible,.app-shell.theme-lavender select:focus-visible{outline:2px solid #9a7656!important;outline-offset:2px}
 @media(max-width:720px){.app-shell.theme-lavender .sidebar{background:#fdfbf6!important;border-color:#e8dfd3!important}.app-shell.theme-lavender .topbar{background:#fdfbf7!important}.app-shell.theme-lavender .nav-link.selected{background:#3b091e!important;color:#fffaf2!important}}
+
+/* ClassBerry Pookie mode — buttercream, berry and sage (no pink) */
+.app-shell.theme-lavender{
+  --wine:#4a1830;--wine-2:#67334a;--wine-3:#8b6a50;--ivory:#fbf8ef;--paper:#fffef9;--line:#ebe4d2;--muted:#8c8172;--gold:#c5a45d;
+  background:radial-gradient(ellipse at 8% 0%,#f4edda 0,transparent 32%),radial-gradient(ellipse at 96% 22%,#e9eee2 0,transparent 28%),#fbf8ef!important;color:#443a32!important;
+}
+.app-shell.theme-lavender .sidebar{background:#fffdf6!important;border-right:1px solid #ebe4d2!important;box-shadow:8px 0 28px #4a183008!important}
+.app-shell.theme-lavender .brand,.app-shell.theme-lavender .welcome h1,.app-shell.theme-lavender .section-heading h2,.app-shell.theme-lavender .welcome h1 em{color:#4a1830!important}
+.app-shell.theme-lavender .brand-mark,.app-shell.theme-lavender .berry-mascot{background:#f1ead6!important;color:#4a1830!important;box-shadow:none!important}
+.app-shell.theme-lavender .brand-dot,.app-shell.theme-lavender .eyebrow{color:#b18d4c!important}
+.app-shell.theme-lavender .nav-link{border-radius:14px!important;color:#81776a!important}
+.app-shell.theme-lavender .nav-link:hover{background:#f3efdf!important;color:#4a1830!important}
+.app-shell.theme-lavender .nav-link.selected{background:#4a1830!important;color:#fffdf6!important;box-shadow:0 6px 16px #4a183020!important}
+.app-shell.theme-lavender .side-quote{background:linear-gradient(145deg,#f3efdf,#e9eee2)!important;border:1px solid #e5e1ce!important;border-radius:17px!important;color:#4a1830!important}
+.app-shell.theme-lavender .side-quote p,.app-shell.theme-lavender .welcome p,.app-shell.theme-lavender .section-heading p{color:#8c8172!important}
+.app-shell.theme-lavender .topbar{background:#fffdf7eF!important;border-color:#ebe4d2!important;backdrop-filter:blur(14px)}
+.app-shell.theme-lavender .semester{background:#edf0e5!important;border-color:#dfe5d5!important;color:#52664b!important;border-radius:999px!important}
+.app-shell.theme-lavender .primary-button,.app-shell.theme-lavender .buddy-actions button:first-child{background:linear-gradient(120deg,#5b2740,#3c1428)!important;color:#fffdf6!important;border:1px solid #63384a!important;box-shadow:0 7px 17px #4a18301c!important;border-radius:13px!important}
+.app-shell.theme-lavender .secondary-button{background:#fffef9!important;border-color:#e8e1d0!important;color:#4a1830!important;border-radius:13px!important}
+.app-shell.theme-lavender .stat-card,.app-shell.theme-lavender .subject-card,.app-shell.theme-lavender .planner-card,.app-shell.theme-lavender .subject-list,.app-shell.theme-lavender .report-panel,.app-shell.theme-lavender .insights-panel,.app-shell.theme-lavender .forecast-panel{background:#fffef9!important;border:1px solid #ebe4d2!important;border-radius:20px!important;box-shadow:0 8px 24px #51432b0a!important}
+.app-shell.theme-lavender .stat-card.highlight{background:linear-gradient(140deg,#fffef9 35%,#f2eedf)!important;border-color:#e8dfc8!important}
+.app-shell.theme-lavender .stat-card>strong,.app-shell.theme-lavender .subject-card h3,.app-shell.theme-lavender .row-title b,.app-shell.theme-lavender .insights-heading h2,.app-shell.theme-lavender .forecast-heading h2,.app-shell.theme-lavender .insight-big,.app-shell.theme-lavender .forecast-card>strong{color:#4a1830!important}
+.app-shell.theme-lavender .stat-card>span,.app-shell.theme-lavender .stat-card p,.app-shell.theme-lavender .row-title small,.app-shell.theme-lavender .card-meta{color:#8c8172!important}
+.app-shell.theme-lavender .progress,.app-shell.theme-lavender .insight-track{background:#eeeadd!important;border-radius:999px!important}
+.app-shell.theme-lavender .progress i,.app-shell.theme-lavender .insight-track i{background:linear-gradient(90deg,#bca56d,#4a1830)!important;border-radius:999px!important}
+.app-shell.theme-lavender .subject-symbol,.app-shell.theme-lavender .skip-note{background:#f1ead6!important;color:#4a1830!important;border-radius:13px!important}
+.app-shell.theme-lavender .pill.good{background:#eaf0e4!important;color:#58714e!important}
+.app-shell.theme-lavender .pill.danger{background:#f5eee2!important;color:#986044!important}
+.app-shell.theme-lavender .row-actions button,.app-shell.theme-lavender .stepper button{background:#f5f1e5!important;border-color:#e9e1ce!important;color:#4a1830!important;border-radius:11px!important}
+.app-shell.theme-lavender .row-actions button+button{color:#986044!important}
+.app-shell.theme-lavender .tip,.app-shell.theme-lavender .info-box,.app-shell.theme-lavender .berry-note,.app-shell.theme-lavender .advisor-metrics,.app-shell.theme-lavender .planner-metrics,.app-shell.theme-lavender .advisor-note{background:linear-gradient(115deg,#f3efdf,#edf0e5)!important;border:1px solid #e7e4d3!important;border-radius:17px!important}
+.app-shell.theme-lavender .tip>span,.app-shell.theme-lavender .tip b,.app-shell.theme-lavender .info-box b,.app-shell.theme-lavender .text-button,.app-shell.theme-lavender .advisor-metrics b,.app-shell.theme-lavender .planner-metrics b{color:#4a1830!important}
+.app-shell.theme-lavender .buddy-hero,.app-shell.theme-lavender .buddy-play{background:linear-gradient(120deg,#f3efdf,#fffef9 62%,#e9eee2)!important;border:1px solid #e7e4d3!important;border-radius:22px!important}
+.app-shell.theme-lavender .buddy-hero h2,.app-shell.theme-lavender .buddy-hero h2 span,.app-shell.theme-lavender .buddy-section-title h3{color:#4a1830!important}
+.app-shell.theme-lavender .buddy-pet{background:linear-gradient(145deg,#fffef9,#f1ead6)!important;box-shadow:0 15px 35px #4a183014!important}
+.app-shell.theme-lavender .buddy-orbit{border-color:#c5b88d!important}
+.app-shell.theme-lavender .buddy-speech,.app-shell.theme-lavender .buddy-stat,.app-shell.theme-lavender .buddy-actions button,.app-shell.theme-lavender .buddy-snacks button{background:#fffef9!important;border-color:#ebe4d2!important;color:#4a1830!important;border-radius:14px!important}
+.app-shell.theme-lavender .buddy-snacks button.active{background:#edf0e5!important;border-color:#cbd6bf!important}
+.app-shell.theme-lavender .appearance-preview{background:linear-gradient(110deg,#f3efdf,#edf0e5)!important;border-color:#e7e4d3!important;color:#4a1830!important;border-radius:18px!important}
+.app-shell.theme-lavender .theme-choice{background:#fffef9!important;border-color:#ebe4d2!important;color:#5d5146!important;border-radius:16px!important}
+.app-shell.theme-lavender .theme-choice.active{background:#f3efdf!important;border-color:#4a1830!important}
+.app-shell.theme-lavender .theme-choice.active b,.app-shell.theme-lavender .theme-choice small{color:#4a1830!important}
+.app-shell.theme-lavender .modal{background:#fffef9!important;border:1px solid #ebe4d2!important;border-radius:22px!important}
+.app-shell.theme-lavender .modal-heading h2{color:#4a1830!important}
+.app-shell.theme-lavender .modal input,.app-shell.theme-lavender .planner-card select,.app-shell.theme-lavender .forecast-heading input{background:#fffef9!important;border-color:#e8e1d0!important;color:#443a32!important;border-radius:11px!important}
+.app-shell.theme-lavender .topbar-doodles,.app-shell.theme-lavender .welcome-doodles{display:none!important}
+.app-shell.theme-lavender button:focus-visible,.app-shell.theme-lavender input:focus-visible,.app-shell.theme-lavender select:focus-visible{outline:2px solid #b18d4c!important;outline-offset:2px}
