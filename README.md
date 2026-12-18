@@ -1,18 +1,21 @@
 # ClassBerry
 
-A clean, pastel attendance tracker for students.
+A soft, strawberry-inspired attendance tracker for students.
 
 ## Features
-- Track attendance separately for each subject.
-- Set a minimum attendance target for every subject.
-- Mark classes present or absent.
-- Calculate a safe additional absence buffer.
-- Estimate how many consecutive classes are needed to recover.
-- Simulate future absences without changing actual records.
-- Responsive layout with browser-local storage.
+- Subject-wise attendance with exact two-decimal percentages.
+- Custom minimum attendance targets.
+- Safe-skip and recovery calculations.
+- Smart Advisor and future attendance simulation.
+- Daily attendance marking and historical calendar edits.
+- Weekly timetable with manual entry and photo-based OCR import.
+- Review and edit OCR-detected timetable slots before importing.
+- Berry Buddy and two appearance themes: Peach Fizz and Blueberry Cream.
+- JSON backup and restore for subjects, attendance history, timetable, theme and Berry progress.
+- Browser-local storage; no login or signup.
 
-## Live app
-https://classberry.onrender.com
+## Data and privacy
+Attendance is saved in the current browser using `localStorage`. It does not automatically sync between browsers or devices. Use Appearance → Attendance backup to download a JSON backup and restore it later. Keep backup files somewhere safe.
 
 ## Run locally
 ```bash
@@ -20,9 +23,13 @@ npm install
 npm run dev
 ```
 
-## Production build
+## Tests and production build
 ```bash
+npm test
 npm run build
 ```
 
-Attendance data is saved in the current browser using localStorage. It does not sync between devices.
+The production build runs the unit tests before Vite creates the deployable site.
+
+## Live app
+https://classberry.onrender.com
