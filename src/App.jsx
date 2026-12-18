@@ -61,7 +61,7 @@ export default function App() {
     setShowForm(false);
   }
 
-  function saveHistory() { setUndoStack(stack => [...stack, subjects].slice(-30)); }
+  function saveHistory() { let timetable=[]; try { timetable=JSON.parse(localStorage.getItem("classberry-timetable")||"[]"); } catch {} setUndoStack(stack => [...stack, {subjects,timetable}].slice(-30)); }
   function mark(id,isPresent) {
     const date=new Date().toLocaleDateString("en-CA");
     const subject=subjects.find(s=>s.id===id);
@@ -82,7 +82,9 @@ export default function App() {
   }
   function undoLast() {
     if(!undoStack.length)return;
-    setSubjects(undoStack[undoStack.length-1]);
+    const previous=undoStack[undoStack.length-1];
+    setSubjects(Array.isArray(previous)?previous:previous.subjects);
+    if(!Array.isArray(previous)&&Array.isArray(previous.timetable)){localStorage.setItem("classberry-timetable",JSON.stringify(previous.timetable));window.dispatchEvent(new CustomEvent("classberry:backup-restored",{detail:{timetable:previous.timetable}}));}
     setUndoStack(stack=>stack.slice(0,-1));
   }
 
