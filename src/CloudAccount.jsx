@@ -28,7 +28,9 @@ export default function CloudAccount({snapshot,onRestore}) {
     if(!session?.user){setOpen(true);return;}
     setBusy(true);setMessage("");
     try{
-      const token=await authClient.getJWTToken();
+      const tokenResult=await authClient.token();
+      if(tokenResult.error)throw new Error(tokenResult.error.message||"Could not refresh your secure session.");
+      const token=tokenResult.data?.token;
       if(!token)throw new Error("Your session needs refreshing. Please sign in again.");
       const headers={Authorization:"Bearer "+token,Accept:"application/json"};
       const response=await fetch(API+"?select=data&user_id=eq."+encodeURIComponent(session.user.id),{headers});
