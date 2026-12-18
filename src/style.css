@@ -604,3 +604,51 @@ body{background:radial-gradient(ellipse at 12% 5%,#fff0f6 0,transparent 33%),rad
 .app-shell.theme-lavender .berry-note-copy p{color:#93899e!important}
 .app-shell.theme-lavender button:focus-visible,.app-shell.theme-lavender input:focus-visible,.app-shell.theme-lavender select:focus-visible{outline:2px solid #c4a9d2!important;outline-offset:2px}
 @media(max-width:720px){.app-shell.theme-lavender .sidebar{background:#fffdfd!important;border-color:#eee8f4!important}.app-shell.theme-lavender .topbar{background:#fffdfdeF!important}.app-shell.theme-lavender .nav-link.selected{background:linear-gradient(110deg,#fbe8f0,#eeeaff)!important;color:#8875a6!important}}
+
+
+/* Berry Buddy — calm, grown-up companion dashboard */
+.app-shell.theme-lavender .berry-dashboard-hero{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.7fr);align-items:center;gap:28px;
+  padding:34px 38px;margin:8px 0 22px;border:1px solid #e9e3ef;border-radius:22px;
+  background:linear-gradient(115deg,#fffdfd 0%,#f7f3fb 62%,#f2f7f0 100%);
+  box-shadow:0 12px 30px #88799c0c;overflow:hidden
+}
+.app-shell.theme-lavender .berry-dashboard-copy{max-width:650px}
+.app-shell.theme-lavender .berry-kicker{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#b18aa9}
+.app-shell.theme-lavender .berry-dashboard-copy h2{margin:12px 0 9px;font-size:clamp(27px,3vw,38px);letter-spacing:-1.1px;color:#665d78}
+.app-shell.theme-lavender .berry-dashboard-copy>p{max-width:560px;margin:0;color:#93899e;line-height:1.75;font-size:14px}
+.app-shell.theme-lavender .berry-status-line{display:flex;align-items:center;gap:9px;margin-top:20px;color:#81758e;font-size:12px;font-weight:700}
+.app-shell.theme-lavender .berry-status-dot{width:8px;height:8px;border-radius:50%;background:#9bb99d;box-shadow:0 0 0 4px #eaf3e9}
+.app-shell.theme-lavender .berry-status-dot.warning{background:#d5a0ae;box-shadow:0 0 0 4px #faedf1}
+.app-shell.theme-lavender .berry-checkin-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:22px}
+.app-shell.theme-lavender .berry-checkin-button{padding:11px 16px;border:1px solid #e6dceb;border-radius:12px;background:#eee9f7;color:#80719b;font-size:12px;font-weight:800;cursor:pointer}
+.app-shell.theme-lavender .berry-checkin-button:disabled{background:#edf4ed;border-color:#e0ebdf;color:#829b83;cursor:default}
+.app-shell.theme-lavender .berry-checkin-row>span{font-size:11px;color:#a49bb0}
+.app-shell.theme-lavender .berry-dashboard-character{position:relative;display:flex;min-height:190px;align-items:center;justify-content:center;flex-direction:column}
+.app-shell.theme-lavender .berry-character-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#f7e7f0 0%,#f0eafa 55%,#edf5ec 100%)}
+.app-shell.theme-lavender .berry-character{position:relative;display:grid;place-items:center;width:130px;height:130px;border-radius:42px;background:#fffdfd;box-shadow:0 15px 35px #8e7b9c1a;font-size:74px;transform:rotate(-5deg)}
+.app-shell.theme-lavender .berry-character-caption{position:relative;margin-top:13px;color:#a397ad;font-size:11px;font-weight:700;letter-spacing:.4px}
+.app-shell.theme-lavender .berry-overview-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin:0 0 22px}
+.app-shell.theme-lavender .berry-overview-card{min-width:0;padding:20px 21px;border:1px solid #eee8f4;border-radius:17px;background:#fffdfd;box-shadow:0 7px 22px #88799c08}
+.app-shell.theme-lavender .berry-overview-card>span{display:block;color:#a49bb0;font-size:9px;font-weight:800;letter-spacing:1.15px}
+.app-shell.theme-lavender .berry-overview-card>strong{display:block;margin:12px 0 7px;color:#665d78;font-size:32px;letter-spacing:-1px}
+.app-shell.theme-lavender .berry-overview-card>strong small{margin-left:2px;font-size:17px}
+.app-shell.theme-lavender .berry-overview-card>p{margin:8px 0 0;color:#a49bb0;font-size:11px;line-height:1.6}
+.app-shell.theme-lavender .berry-meter{height:7px;overflow:hidden;border-radius:99px;background:#f1edf5}
+.app-shell.theme-lavender .berry-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e9b9cf,#b9b0df)}
+.app-shell.theme-lavender .berry-reflection-panel{padding:23px 25px;border:1px solid #eee8f4;border-radius:18px;background:linear-gradient(120deg,#fffdfd,#f8f5fc)}
+.app-shell.theme-lavender .berry-reflection-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.app-shell.theme-lavender .berry-reflection-heading h3{margin:7px 0 0;color:#665d78;font-size:19px;letter-spacing:-.3px}
+.app-shell.theme-lavender .berry-reflection-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#f3edf8;color:#b18aa9}
+.app-shell.theme-lavender .berry-reflection-content{display:grid;grid-template-columns:1.25fr 1fr 1.2fr;gap:22px;margin-top:20px;padding-top:18px;border-top:1px solid #eee8f4}
+.app-shell.theme-lavender .berry-reflection-content>div b{color:#81758e;font-size:11px}
+.app-shell.theme-lavender .berry-reflection-content>div p{margin:7px 0 0;color:#a49bb0;font-size:11px;line-height:1.7}
+.app-shell.theme-lavender .buddy-footnote{margin-top:17px;color:#aaa1b1;font-size:10px;line-height:1.6}
+@media(max-width:760px){
+ .app-shell.theme-lavender .berry-dashboard-hero{grid-template-columns:1fr;padding:25px 22px}
+ .app-shell.theme-lavender .berry-dashboard-character{min-height:150px}
+ .app-shell.theme-lavender .berry-character-glow{width:145px;height:145px}
+ .app-shell.theme-lavender .berry-character{width:105px;height:105px;font-size:60px}
+ .app-shell.theme-lavender .berry-overview-grid{grid-template-columns:1fr}
+ .app-shell.theme-lavender .berry-reflection-content{grid-template-columns:1fr;gap:15px}
+}
