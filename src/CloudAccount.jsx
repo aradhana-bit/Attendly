@@ -30,7 +30,7 @@ export default function CloudAccount({snapshot,onRestore}) {
     try{
       const token=await authClient.getJWTToken();
       if(!token)throw new Error("Your session needs refreshing. Please sign in again.");
-      const headers={Authorization:"Bearer "+token,apikey:token,Accept:"application/json"};
+      const headers={Authorization:"Bearer "+token,Accept:"application/json"};
       const response=await fetch(API+"?select=data&user_id=eq."+encodeURIComponent(session.user.id),{headers});
       if(!response.ok)throw new Error("Could not read cloud data ("+response.status+").");
       const rows=await response.json();
@@ -49,7 +49,7 @@ export default function CloudAccount({snapshot,onRestore}) {
   }
   async function writeCloud(token){
     const payload={user_id:session.user.id,data:snapshot,updated_at:new Date().toISOString()};
-    const response=await fetch(API+"?on_conflict=user_id",{method:"POST",headers:{Authorization:"Bearer "+token,apikey:token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(payload)});
+    const response=await fetch(API+"?on_conflict=user_id",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(payload)});
     if(!response.ok)throw new Error("Could not save cloud data ("+response.status+").");
   }
   async function signOut(){await authClient.signOut();setSession(null);setSyncState("Local only");setMessage("Signed out. Your data remains saved on this device.");}
