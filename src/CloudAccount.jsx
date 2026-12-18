@@ -11,14 +11,29 @@ export default function CloudAccount({snapshot,onRestore}) {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const [syncState,setSyncState]=useState("Local only");
-  useEffect(()=>{authClient.getSession().then(({data})=>{if(data?.user){setSession(data);setSyncState("Connected");}}).catch(()=>{});},[]);
+  const [hasSynced,setHasSynced]=useState(false);
+  const snapshotJson=JSON.stringify(snapshot);
+  useEffect(()=>{authClient.getSession().then(({data})=>{if(data?.user){setSession(data);setHasSynced(false);setSyncState("Connected");}}).catch(()=>{});},[]);
+  useEffect(()=>{
+    if(!session?.user||!hasSynced)return;
+    const timer=setTimeout(async()=>{
+      try{
+        setSyncState("Syncing…");
+        const tokenResult=await authClient.token();
+        if(tokenResult.error||!tokenResult.data?.token)throw new Error("Session refresh needed");
+        await writeCloud(tokenResult.data.token,JSON.parse(snapshotJson));
+        setSyncState("Synced");
+      }catch(error){setSyncState("Sync needed");setMessage(error.message||"Automatic sync failed. Use Sync now to retry.");}
+    },1200);
+    return ()=>clearTimeout(timer);
+  },[session?.user?.id,hasSynced,snapshotJson]);
   async function submit(e){
     e.preventDefault();setBusy(true);setMessage("");
     try{
       const result=mode==="signup"?await authClient.signUp.email({email,password,name:name.trim()||email.split("@")[0]}):await authClient.signIn.email({email,password});
       if(result.error)throw new Error(result.error.message||"Authentication failed");
       const current=await authClient.getSession();
-      if(current.data?.user){setSession(current.data);setSyncState("Connected");setMessage("Account connected. Sync your ClassBerry data below.");}
+      if(current.data?.user){setSession(current.data);setHasSynced(false);setSyncState("Connected");setMessage("Account connected. Sync your ClassBerry data below.");}
       else setMessage("Check your inbox for the verification email, verify your address, then sign in here.");
       if(mode==="signup")setMode("signin");
     }catch(error){setMessage(error.message||"Something went wrong.");}
@@ -45,16 +60,16 @@ export default function CloudAccount({snapshot,onRestore}) {
           else await writeCloud(token);
         }else onRestore(cloud);
       }else await writeCloud(token);
-      setSyncState("Synced");setMessage("Your ClassBerry data is synced to the cloud.");
+      setHasSynced(true);setSyncState("Synced");setMessage("Your ClassBerry data is synced to the cloud.");
     }catch(error){setSyncState("Sync needed");setMessage(error.message||"Sync failed.");}
     finally{setBusy(false);}
   }
-  async function writeCloud(token){
-    const payload={user_id:session.user.id,data:snapshot,updated_at:new Date().toISOString()};
+  async function writeCloud(token,data=snapshot){
+    const payload={user_id:session.user.id,data,updated_at:new Date().toISOString()};
     const response=await fetch(API+"?on_conflict=user_id",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(payload)});
     if(!response.ok)throw new Error("Could not save cloud data ("+response.status+").");
   }
-  async function signOut(){await authClient.signOut();setSession(null);setSyncState("Local only");setMessage("Signed out. Your data remains saved on this device.");}
+  async function signOut(){await authClient.signOut();setSession(null);setHasSynced(false);setSyncState("Local only");setMessage("Signed out. Your data remains saved on this device.");}
   return <div className="cloud-account">
     {session?.user?<><span className="cloud-user">{session.user.email||"Account"} · {syncState}</span><button className="secondary-button cloud-button" onClick={sync} disabled={busy}>{busy?"Syncing…":"Sync now"}</button><button className="secondary-button cloud-button" onClick={signOut}>Sign out</button></>:<button className="secondary-button cloud-button" onClick={()=>setOpen(true)}>Connect cloud</button>}
     {open&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}><section className="modal cloud-modal"><div className="modal-heading"><div><span className="eyebrow">CLASSBERRY CLOUD</span><h2>{mode==="signup"?"Create your account":"Welcome back"}</h2></div><button className="close-button" onClick={()=>setOpen(false)}>×</button></div><p className="cloud-intro">Keep your attendance and Berry Buddy settings available across your devices.</p><form onSubmit={submit}>{mode==="signup"&&<label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>}<label>Email address<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label>Password<input type="password" minLength="8" autoComplete={mode==="signup"?"new-password":"current-password"} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label><button className="primary-button cloud-submit" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":"Sign in"}</button></form><button className="text-button cloud-switch" onClick={()=>{setMode(mode==="signup"?"signin":"signup");setMessage("");}}>{mode==="signup"?"Already have an account? Sign in":"New to ClassBerry? Create an account"}</button>{message&&<p className="cloud-message" role="status">{message}</p>}<p className="cloud-footnote">Your existing local attendance is kept. The first sync asks before choosing between local and cloud data.</p></section></div>}
