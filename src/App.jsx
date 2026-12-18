@@ -249,6 +249,9 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
   const [start,setStart]=useState("09:00");
   const [end,setEnd]=useState("10:00");
   const [room,setRoom]=useState("");
+  const [ocrBusy,setOcrBusy]=useState(false);
+  const [ocrMessage,setOcrMessage]=useState("");
+  const [ocrPreview,setOcrPreview]=useState([]);
   const weekdays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   const today=new Date().toLocaleDateString("en-CA");
   const todayRecords=subjects.flatMap(s=>(s.attendanceRecords||[]).filter(r=>r.date===today).map(r=>({...r,subject:s.name,subjectId:s.id})));
@@ -256,6 +259,8 @@ function FeatureHub({active,subjects,mark,theme,setTheme}) {
   useEffect(()=>{localStorage.setItem("classberry-timetable",JSON.stringify(schedule))},[schedule]);
   useEffect(()=>{localStorage.setItem("classberry-theme",theme)},[theme]);
   function addSchedule(e){e.preventDefault();if(!scheduleSubject)return;setSchedule(v=>[...v,{id:Date.now(),day,subject:scheduleSubject,start,end,room}]);setRoom("")}
+  async function scanTimetable(e){const file=e.target.files?.[0];if(!file)return;setOcrBusy(true);setOcrMessage("Berry is reading your timetable…");setOcrPreview([]);try{const {createWorker}=await import("tesseract.js");const worker=await createWorker("eng");const {data}=await worker.recognize(file);await worker.terminate();const lines=data.text.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];const toTime=value=>{let raw=value.replace(/\\s/g,"").toUpperCase();const meridiem=raw.match(/(AM|PM)$/);raw=raw.replace(/(AM|PM)$/,"");let [h,m="00"]=raw.split(":");h=Number(h);m=String(m).padStart(2,"0");if(meridiem){if(meridiem[1]==="PM"&&h!==12)h+=12;if(meridiem[1]==="AM"&&h===12)h=0;}return String(h).padStart(2,"0")+":"+m;};const found=[];for(const line of lines){const day=days.find(d=>new RegExp("\\b"+d+"\\b","i").test(line));const time=line.match(/(\\d{1,2}(?::\\d{2})?\\s*(?:AM|PM)?)\\s*(?:-|–|—|to)\\s*(\\d{1,2}(?::\\d{2})?\\s*(?:AM|PM)?)/i);const subject=subjects.find(x=>line.toLowerCase().includes(x.name.toLowerCase()));if(day&&time&&subject){found.push({id:Date.now()+found.length,day,subject:subject.name,start:toTime(time[1]),end:toTime(time[2]),room:""});}}const unique=found.filter((x,i)=>found.findIndex(y=>y.day===x.day&&y.subject===x.subject&&y.start===x.start)===i);setOcrPreview(unique);setOcrMessage(unique.length?"Found "+unique.length+" class slots. Review them below, then add them to your timetable.":"I could read the image, but couldn't confidently match day + time + subject. Try a clearer, straight-on image with your subject names already added in ClassBerry.");}catch(error){setOcrMessage("Couldn't read that image. Please try a JPG or PNG with clearer text.");}finally{setOcrBusy(false);e.target.value="";}}
+  function importOcrSchedule(){setSchedule(v=>[...v,...ocrPreview.map((item,i)=>({...item,id:Date.now()+i}))]);setOcrMessage(ocrPreview.length+" classes added to your timetable.");setOcrPreview([]);}
   const heading={"Daily attendance":["YOUR DAY, ONE CLASS AT A TIME","Today's attendance"],"Timetable":["YOUR WEEK AT A GLANCE","Class timetable"],"Appearance":["A LITTLE CLASSBERRY MAKEOVER","Choose your colours"]}[active];
   return <section className="feature-hub">
     <div className="welcome"><div><span className="eyebrow">{heading[0]}</span><h1>{heading[1].split(" ")[0]} <em>{heading[1].split(" ").slice(1).join(" ")}</em></h1><p>{active==="Appearance"?"Keep the ClassBerry look soft, sweet and simple.":"Little steps add up. Your progress is saved as you go."}</p></div></div>
